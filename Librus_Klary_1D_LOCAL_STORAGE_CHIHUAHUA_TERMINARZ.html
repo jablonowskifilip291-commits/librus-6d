@@ -1,0 +1,1578 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Librus Synergia — 1D Chihuahua</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#ececec;
+}
+
+/* TOP */
+
+.topbar{
+height:48px;
+background:#1f1f1f;
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:40px;
+font-size:17px;
+}
+
+.topbar div{
+cursor:pointer;
+}
+
+/* HEADER */
+
+.header{
+height:120px;
+background:linear-gradient(135deg,#f7f7f7,#dde3e7);
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 40px;
+border-bottom:1px solid #d7d7d7;
+}
+
+.logo{
+font-size:60px;
+font-weight:bold;
+color:#c04b8e;
+}
+
+.logo small{
+font-size:28px;
+color:#666;
+}
+
+.icons{
+display:flex;
+gap:28px;
+}
+
+.icon{
+text-align:center;
+cursor:pointer;
+}
+
+.circle{
+width:74px;
+height:74px;
+border-radius:50%;
+background:white;
+border:2px solid #ddd;
+margin:auto;
+}
+
+.icon span{
+display:block;
+margin-top:8px;
+font-size:15px;
+}
+
+.container{
+padding:20px;
+}
+
+.panel{
+background:white;
+border:1px solid #ddd;
+padding:18px;
+border-radius:8px;
+margin-bottom:20px;
+}
+
+.classBox{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px;
+border-bottom:1px solid #eee;
+}
+
+.classBox:last-child{
+border-bottom:none;
+}
+
+.btn{
+padding:10px 18px;
+border:none;
+border-radius:7px;
+background:#ececec;
+cursor:pointer;
+font-size:14px;
+}
+
+.btn:hover{
+background:#ddd;
+}
+
+.greenBtn{
+background:#34c759;
+color:white;
+}
+
+.greenBtn:hover{
+background:#27ae60;
+}
+
+.screen{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+
+.table th,
+.table td{
+border:1px solid #ddd;
+padding:10px;
+text-align:center;
+}
+
+.table th{
+background:#f4f4f4;
+}
+
+.table tr:hover{
+background:#ffe8f4;
+}
+
+.name{
+text-align:left!important;
+}
+
+.grades{
+display:flex;
+flex-wrap:wrap;
+gap:5px;
+}
+
+.grade{
+min-width:32px;
+height:32px;
+padding:0 8px;
+border-radius:5px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+cursor:pointer;
+}
+
+.g1{background:#ff8f8f;}
+.g2{background:#ffbf66;}
+.g3{background:#fff176;}
+.g4{background:#c5ff7d;}
+.g5{background:#7cff9d;}
+.g6{background:#32d74b;color:white;}
+.gnp{background:#57c8ff;}
+.gnz{background:#a86dff;color:white;}
+
+.plusBtn{
+width:34px;
+height:34px;
+border:none;
+border-radius:50%;
+background:#32d74b;
+color:white;
+font-size:22px;
+cursor:pointer;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.5);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:999;
+}
+
+.modalContent{
+width:850px;
+max-height:90vh;
+overflow:auto;
+background:white;
+border-radius:10px;
+}
+
+.modalHeader{
+padding:18px;
+background:#f4f4f4;
+font-size:28px;
+}
+
+.modalBody{
+padding:20px;
+}
+
+.formRow{
+display:grid;
+grid-template-columns:220px 1fr;
+border-bottom:1px solid #eee;
+}
+
+.formRow div{
+padding:12px;
+}
+
+.formRow input,
+.formRow select{
+width:100%;
+padding:10px;
+}
+
+.modalBtns{
+padding:20px;
+display:flex;
+gap:10px;
+}
+
+.attBtn{
+width:44px;
+height:32px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.present{background:#71ff71!important;}
+.absent{background:#ff9292!important;}
+.late{background:#ffe56c!important;}
+.excused{background:#7dc9ff!important;}
+
+.historyBox{
+padding:12px;
+border-bottom:1px solid #eee;
+}
+
+.historyBox:last-child{
+border-bottom:none;
+}
+
+/* Panel nauczyciela — układ inspirowany widokiem Synergia */
+body{background:#f1f2f4;color:#34383c;font-size:14px}
+.topbar{height:34px;background:#17191c;justify-content:flex-end;padding:0 24px;gap:26px;font-size:14px;white-space:nowrap}
+.topbar div{height:100%;display:flex;align-items:center;color:#f5f5f5}
+.topbar div:hover{color:#e7a5d2}
+.header{height:108px;padding:8px 24px;background:linear-gradient(115deg,#f7f7f8 0%,#e2e5eb 50%,#c9d8df 100%);gap:20px;align-items:center}
+.brand{display:flex;align-items:center;gap:12px;min-width:300px}
+.brand-mark{width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#fff,#c9cbd2);display:grid;place-items:center;color:#a84991;font-size:68px;font-weight:bold;font-family:Georgia,serif;transform:rotate(-18deg);box-shadow:0 2px 8px #9995}
+.brand-word{display:flex;align-items:baseline;gap:8px;color:#a84991}
+.brand-word strong{font-size:40px;letter-spacing:-2px}
+.brand-word small{font-size:14px;font-weight:bold;color:#444}
+.header-right{flex:1;min-width:0}
+.login-meta{text-align:right;font-size:10px;color:#333;height:20px;white-space:nowrap}
+.login-meta b{display:inline-block;width:95px;height:7px;border-radius:6px;background:#a849a0;vertical-align:middle}
+.icons{display:flex;justify-content:flex-end;gap:16px;align-items:center}
+.icon{min-width:55px;font-size:11px;color:#30343a;white-space:nowrap}
+.circle{width:48px;height:48px;border-radius:50%;background:linear-gradient(#fff,#e7e9eb);border:1px solid #c7cbd0;box-shadow:0 2px 5px #0002;display:grid;place-items:center;color:#8d9298;font-size:25px;margin:auto}
+.icon:hover .circle{border-color:#a84991;color:#a84991;box-shadow:0 0 0 2px #a8499122}
+.icon span{margin-top:5px;font-size:11px}
+.container{padding:18px 22px}
+.panel{border-radius:3px;border:1px solid #d4d6d8;box-shadow:0 1px 2px #0000000a;padding:16px;background:#fff}
+.table th{background:#dfe1e3;font-weight:normal}
+.table td,.table th{padding:7px 8px}
+.btn{border-radius:3px}
+@media(max-width:900px){.header{height:auto;align-items:flex-start;flex-direction:column}.brand{min-width:0}.header-right{width:100%}.icons{justify-content:flex-start;flex-wrap:wrap}.login-meta{text-align:left}.topbar{justify-content:flex-start;overflow-x:auto}}
+
+
+/* Interfejs lekcyjny i frekwencja */
+.lessonIntro{padding:16px 18px;border:1px solid #d5dce2;border-radius:6px;background:#fff;margin:0 0 18px;line-height:1.55;color:#444}
+.lessonPlanHeader{padding:10px 14px;background:#e5e8ec;border:1px solid #d3d8dd;border-bottom:0;display:flex;justify-content:space-between;align-items:center;color:#444}
+.lessonPlanTable th{background:#e6e8eb}
+.lessonPlanTable td{height:48px}
+.lessonPlanTable tr.lessonStarted{background:#8db900;color:#222}
+.lessonPlanTable tr.lessonStarted:hover{background:#9bc91a}
+.lessonPlanTable .statusMark{font-size:22px;font-weight:bold;display:inline-block;min-width:24px}
+.statusNo{color:#c62828}.statusYes{color:#238b35}
+.lessonModalContent{max-width:760px;width:94%}
+.lessonFormRow{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:center;padding:8px 4px;border-bottom:1px solid #e5e5e5}
+.lessonFormRow>label:first-child{color:#555}
+.lessonFormRow input[type="text"],.lessonFormRow input[type="date"],.lessonFormRow select{width:100%;padding:9px;border:1px solid #bbb;border-radius:4px;background:white}
+.radioLine{display:flex;align-items:center;gap:8px}
+.mutedText{font-size:12px;color:#777}
+.lessonSummary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #d8d8d8;margin:14px 0;background:#fafafa}
+.lessonSummary>div{padding:10px 12px;border-right:1px solid #ddd;border-bottom:1px solid #ddd;display:flex;flex-direction:column;gap:5px}
+.lessonSummary b{font-size:12px;color:#666;font-weight:normal}
+.lessonSummary .wide{grid-column:1/-1}
+.attendanceHint{margin:12px 0;padding:10px;background:#f5f6f7;border:1px solid #ddd;color:#555}
+.attendanceTable th{font-weight:normal}
+.attendanceTable td{padding:7px 8px}
+.attendanceTable .name{text-align:left}
+.attendanceActions{display:flex;justify-content:flex-end;margin-top:16px}
+.attBtn{width:18px;height:18px;min-width:18px;padding:0;border:1px solid #9da4aa;border-radius:2px;background:#fff;cursor:pointer;vertical-align:middle}
+.attBtn.present{background:#58b957;border:2px solid #268c2b}
+.attBtn.absent{background:#d9534f;border:2px solid #b52b27}
+.attBtn.late{background:#f0c34e;border:2px solid #c79b1d}
+.attBtn.excused{background:#8bb6dc;border:2px solid #477fae}
+.attendanceTable .attCell{min-width:34px}
+@media(max-width:760px){
+ .lessonSummary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lessonFormRow{grid-template-columns:1fr;gap:5px}
+ .lessonPlanTable,.attendanceTable{font-size:12px}
+ .lessonPlanTable th,.lessonPlanTable td,.attendanceTable th,.attendanceTable td{padding:6px 4px}
+}
+
+
+/* Podgląd frekwencji ucznia — tylko do odczytu */
+.attendanceFilters{display:grid;grid-template-columns:repeat(2,minmax(220px,1fr));gap:16px;padding:16px;background:#f4f5f6;border:1px solid #d9dde1;border-radius:6px;margin-bottom:18px}
+.attendanceFilters label{display:flex;flex-direction:column;gap:7px;font-weight:600;color:#444}
+.attendanceFilters select{padding:10px;border:1px solid #b8bec5;border-radius:4px;background:#fff;font:inherit}
+.attendanceEmpty{padding:18px;background:#fafafa;border:1px solid #e0e0e0;color:#666}
+.studentAttendanceCard{border:1px solid #d8dce0;border-radius:6px;margin:12px 0;background:#fff;overflow:hidden}
+.studentAttendanceTitle{padding:12px 15px;background:#e8ebee;font-weight:600;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.studentAttendanceGrid{width:100%;border-collapse:collapse}
+.studentAttendanceGrid th,.studentAttendanceGrid td{padding:10px 8px;border-bottom:1px solid #e4e6e8;text-align:center}
+.studentAttendanceGrid th{background:#f7f8f9;color:#555;font-weight:600}
+.studentAttendanceGrid td.topic{text-align:left}
+.attendanceReadonlySquare{display:inline-block;width:17px;height:17px;border:1px solid #aab0b6;border-radius:2px;background:#fff;vertical-align:middle}
+.attendanceReadonlySquare.present{background:#58b957;border:2px solid #268c2b}
+.attendanceReadonlySquare.absent{background:#d9534f;border:2px solid #b52b27}
+.attendanceReadonlySquare.late{background:#f0c34e;border:2px solid #c79b1d}
+.attendanceReadonlySquare.excused{background:#8bb6dc;border:2px solid #477fae}
+.attendanceLegend{display:flex;gap:16px;flex-wrap:wrap;padding:12px 4px;color:#555;font-size:13px}
+.attendanceLegend span{display:inline-flex;align-items:center;gap:6px}
+@media(max-width:700px){.attendanceFilters{grid-template-columns:1fr}.studentAttendanceGrid th,.studentAttendanceGrid td{padding:7px 4px;font-size:12px}}
+\n
+.attendanceStats{display:grid;grid-template-columns:minmax(220px,1fr) minmax(220px,1fr);gap:14px;padding:14px;border-bottom:1px solid #e4e6e8;background:#fbfbfc}
+.attendancePercentBox{display:flex;flex-direction:column;gap:5px;padding:14px;background:#f2f7f3;border:1px solid #d7e6d9;border-radius:5px}
+.attendancePercentLabel{font-size:13px;color:#526456}
+.attendancePercentValue{font-size:34px;line-height:1.15;color:#25833b}
+.attendancePercentFormula{font-size:11px;line-height:1.4;color:#68716a;overflow-wrap:anywhere}
+.attendanceCounts{display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:10px;font-size:13px;color:#555}
+.attendanceCounts span{padding:8px;background:#fff;border:1px solid #e1e4e6;border-radius:4px}
+.attendanceCounts b{font-size:17px;margin-right:4px;color:#333}
+.attendanceCounts small{display:block;margin-top:3px;color:#888;font-size:11px}
+@media(max-width:700px){.attendanceStats{grid-template-columns:1fr}}
+
+
+/* Akcenty Chihuahua — zachowany oryginalny układ Librusa */
+.logo,.brand-word{color:#b78343!important}
+.brand-mark{color:#b78343!important;background:linear-gradient(145deg,#fff7ec,#e7c69d)!important}
+.plusBtn{background:#b78343!important}
+.table tr:hover{background:#fff0dc!important}
+.topbar div:hover{color:#e8bd84!important}
+.circle{color:#b78343!important}
+.header{background:linear-gradient(115deg,#fffaf4 0%,#f0dfc8 50%,#d9bd98 100%)!important}
+
+
+/* Delikatne akcenty Chihuahua — zachowany oryginalny układ Librusa */
+.brand-mark{position:relative}
+.brand-mark::after{
+  content:"🐶";
+  position:absolute;right:-5px;bottom:-3px;width:29px;height:29px;
+  display:grid;place-items:center;border:2px solid #fffaf4;border-radius:50%;
+  background:#fff4e5;font-family:Arial,sans-serif;font-size:17px;
+  transform:rotate(18deg);box-shadow:0 1px 4px #0002;
+}
+.panel h2:first-child::before,.panel h3:first-child::before{
+  content:"🐾";display:inline-block;margin-right:7px;color:#b78343;
+  font-size:.82em;vertical-align:1px;
+}
+.topbar div:last-child::after{content:"  🐾";font-size:12px;opacity:.8}
+
+
+
+/* Czytelny terminarz z osobnym przyciskiem dodawania i usuwania */
+#calendarGrid{
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:8px!important;
+  align-items:stretch;
+}
+.calendarMonthTitle{
+  grid-column:1/-1;text-align:center;font-size:19px;font-weight:600;
+  text-transform:capitalize;padding:8px;margin:2px 0 6px;color:#444;
+}
+.calendarWeekday{
+  text-align:center;font-weight:600;padding:7px 3px;color:#555;
+  background:#ece7df;border:1px solid #e0d8ce;border-radius:3px;
+}
+.calendarBlank{min-height:84px}
+.calendarDayCard{
+  min-height:104px;padding:7px;background:#fff;border:1px solid #d8d8d8;
+  border-radius:4px;display:flex;flex-direction:column;gap:7px;
+}
+.calendarDayTop{display:flex;align-items:center;justify-content:space-between}
+.calendarDayTop>b{font-size:15px;color:#333}
+.calendarAddBtn{
+  width:25px;height:25px;border:0;border-radius:50%;background:#b78343;
+  color:#fff;font-size:20px;line-height:20px;cursor:pointer;font-weight:400;
+}
+.calendarAddBtn:hover{background:#966b35}
+.calendarEventList{display:flex;flex-direction:column;gap:5px}
+.calendarEventItem{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:4px;
+  padding:5px;background:#fff4e5;border-left:3px solid #b78343;border-radius:2px;
+}
+.calendarEventText{min-width:0;display:flex;flex-direction:column;gap:2px;font-size:11px;overflow-wrap:anywhere}
+.calendarEventText small{font-size:10px;color:#666}
+.calendarDeleteBtn{
+  flex:0 0 19px;width:19px;height:19px;border:0;border-radius:3px;
+  background:#ead8d5;color:#8e3028;font-size:16px;line-height:17px;cursor:pointer;
+}
+.calendarDeleteBtn:hover{background:#d9aaa4}
+@media(max-width:700px){
+  #calendarGrid{gap:4px!important}
+  .calendarDayCard{min-height:78px;padding:4px}
+  .calendarWeekday{font-size:11px;padding:5px 1px}
+  .calendarAddBtn{width:22px;height:22px;font-size:18px}
+  .calendarEventItem{padding:3px;gap:2px}
+  .calendarEventText{font-size:9px}
+  .calendarEventText small{font-size:8px}
+  .calendarDeleteBtn{width:16px;height:16px;flex-basis:16px;font-size:13px;line-height:14px}
+}
+
+
+.deleteGradeBtn{background:#f4e5e3;color:#8e3028;border:1px solid #e2c4c0}
+.deleteGradeBtn:hover{background:#ead2ce}
+
+</style>
+</head>
+<body>
+
+<div id="loginOverlay" style="position:fixed;inset:0;background:#ececec;display:flex;align-items:center;justify-content:center;z-index:99999;">
+  <div style="background:white;padding:30px;border-radius:12px;width:360px;box-shadow:0 0 20px rgba(0,0,0,.15)">
+    <h2 style="margin-bottom:15px">Logowanie</h2>
+    <input id="loginUser" placeholder="Login" style="width:100%;padding:10px;margin-bottom:10px">
+    <input id="loginPass" type="password" placeholder="Hasło" style="width:100%;padding:10px;margin-bottom:10px">
+    <button onclick="doLogin()" style="width:100%;padding:10px;background:#34c759;color:white;border:none;border-radius:6px">Zaloguj</button>
+    <p id="loginError" style="color:red;margin-top:10px"></p>
+  </div>
+</div>
+
+
+<div class="topbar">
+  <div onclick="openScreen('lessonScreen')">Dziennik</div>
+  <div onclick="openScreen('gradesHome')">Moduły</div>
+  <div onclick="openScreen('calendarScreen')">Narzędzia</div>
+  <div onclick="openAttendanceHistory()">Statystyki</div>
+  <div onclick="openScreen('lessonScreen')">Organizacja szkoły</div>
+  <div onclick="openScreen('lessonScreen')">Ustawienia</div>
+  <div onclick="alert('Pomoc — wersja demonstracyjna Librusa')">Pomoc</div>
+  <div onclick="document.getElementById('loginOverlay').style.display='flex'">Wyloguj</div>
+</div>
+
+<div class="header">
+  <div class="brand">
+    <div class="brand-mark">S</div>
+    <div class="brand-word"><strong>Synergia</strong><small>LIBRUS</small></div>
+  </div>
+  <div class="header-right">
+    <div class="login-meta">ostatnie logowanie: <b></b> &nbsp; | &nbsp; ostatnie nieudane logowanie: <b></b> &nbsp; | &nbsp; jesteś zalogowany jako: <b>Klara Jabłonowska</b></div>
+    <div class="icons">
+      <div class="icon" onclick="openMessagesTeacher()"><div class="circle">▱</div><span>Wiadomości</span></div>
+      <div class="icon" onclick="alert('Ogłoszenia — moduł demonstracyjny')"><div class="circle">♧</div><span>Ogłoszenia</span></div>
+      <div class="icon" onclick="openScreen('gradesHome')"><div class="circle">▤</div><span>Oceny</span></div>
+      <div class="icon" onclick="openAttendanceHistory()"><div class="circle">▣</div><span>Frekwencja</span></div>
+      <div class="icon" onclick="openMessagesTeacher()"><div class="circle">✉</div><span>Wiadomości</span></div>
+      <div class="icon" onclick="alert('Komunikaty — moduł demonstracyjny')"><div class="circle">⚑</div><span>Komunikaty</span></div>
+      <div class="icon" onclick="openScreen('calendarScreen')"><div class="circle">▦</div><span>Terminarz</span></div>
+      <div class="icon" onclick="alert('Podręczniki — moduł demonstracyjny')"><div class="circle">▭</div><span>Podręczniki</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+<div class="attendanceHint" style="border-left:4px solid #a84991">Wersja lokalna: dane zapisują się w tej przeglądarce na tym urządzeniu (localStorage). Nie jest potrzebna baza danych.</div>
+
+<!-- LEKCJE -->
+<div id="lessonScreen" class="screen active panel">
+  <h2 style="margin-bottom:14px">Interfejs lekcyjny</h2>
+  <div class="lessonIntro">
+    Interfejs lekcyjny ułatwia przechodzenie między najczęściej używanymi widokami podczas prowadzenia lekcji.
+    Wybierz klasę i rozpocznij lekcję, aby wpisać temat oraz sprawdzić obecność.
+  </div>
+  <div class="lessonPlanHeader">
+    <strong>Plan lekcji – Klara Jabłonowska</strong>
+    <span id="lessonPlanDate"></span>
+  </div>
+  <table class="table lessonPlanTable">
+    <thead><tr>
+      <th>Nr</th><th>Klasa</th><th>Zajęcia edukacyjne</th><th>Temat</th><th>Frekwencja</th><th>Opcje</th>
+    </tr></thead>
+    <tbody id="lessonPlanRows"></tbody>
+  </table>
+</div>
+
+<!-- OCENY -->
+<div id="gradesHome" class="screen panel">
+
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+<div><h2>Oceny</h2><label style="display:block;margin-top:8px">Przedmiot: <select id="gradeSubjectSelect" onchange="changeSubject(this.value)" style="padding:8px"><option>Taniec</option><option>Gimnastyka</option></select></label></div>
+<select id="semesterSelect" onchange="changeSemester()" style="padding:10px">
+<option value="1">1 semestr</option>
+<option value="2">2 semestr</option>
+</select>
+</div>
+
+
+<div class="classBox">
+<div>
+<h3>Klasa 1D</h3>
+</div>
+<div style="display:flex;gap:10px">
+<button class="btn" onclick="openClass('1D')">Dodaj oceny</button>
+<button class="btn greenBtn" onclick="openSeries('1D')">Dodaj oceny seryjnie</button>
+</div>
+</div>
+
+<div class="classBox">
+<div>
+<h3>Klasa 1D</h3>
+</div>
+<div style="display:flex;gap:10px">
+<button class="btn" onclick="openClass('1D')">Dodaj oceny</button>
+<button class="btn greenBtn" onclick="openSeries('1D')">Dodaj oceny seryjnie</button>
+</div>
+</div>
+</div>
+
+<!-- TABELA OCEN -->
+<div id="classGrades" class="screen panel">
+<button class="btn" onclick="openScreen('gradesHome')">← Powrót</button>
+<h2 style="margin:20px 0">Oceny klasy <span id="currentClassTitle"></span></h2>
+
+<table class="table">
+<thead>
+<tr>
+<th>+</th>
+<th>Nr</th>
+<th>Uczeń</th>
+<th>Oceny</th>
+<th>Śr. sem.</th>
+<th>Śr. roczna</th>
+</tr>
+</thead>
+<tbody id="gradeRows"></tbody>
+</table>
+</div>
+
+<!-- FREKWENCJA -->
+<div id="attendanceScreen" class="screen panel">
+  <button class="btn" onclick="openScreen('lessonScreen')">← Powrót do planu lekcji</button>
+  <h2 style="margin:16px 0">Sprawdź obecność na lekcji</h2>
+  <div class="lessonSummary">
+    <div><b>Klasa</b><span id="lessonClassInfo"></span></div>
+    <div><b>Data</b><span id="lessonDate"></span></div>
+    <div><b>Numer lekcji</b><span id="lessonNumberInfo"></span></div>
+    <div><b>Przedmiot</b><span id="lessonSubjectInfo">Taniec</span></div>
+    <div class="wide"><b>Temat</b><span id="lessonTopicInfo"></span></div>
+  </div>
+  <div class="attendanceHint">Zaznacz status ucznia, klikając mały kwadracik w odpowiedniej kolumnie.</div>
+  <table class="table attendanceTable">
+    <thead><tr>
+      <th>Nr</th><th>Nazwisko i imię</th><th>ob</th><th>nb</th><th>sp</th><th>zw</th><th>Oceny (aktualny okres)</th>
+    </tr></thead>
+    <tbody id="attendanceRows"></tbody>
+  </table>
+  <div class="attendanceActions">
+    <button class="btn greenBtn" onclick="finishAttendance()">Zatwierdź obecność</button>
+  </div>
+</div>
+
+<!-- TERMINARZ -->
+<div id="calendarScreen" class="screen panel">
+<h2 style="margin-bottom:12px">Terminarz</h2>
+<label style="display:block;margin-bottom:14px">Przedmiot: <select id="calendarSubjectSelect" onchange="changeCalendarSubject(this.value)" style="padding:8px"><option>Taniec</option><option>Gimnastyka</option></select></label>
+
+<div class="classBox">
+<div><h3>Klasa 1D</h3></div>
+<button class="btn greenBtn" onclick="openCalendar('1D')">Otwórz</button>
+</div>
+</div>
+
+<div id="calendarDaysScreen" class="screen panel">
+<button class="btn" onclick="openScreen('calendarScreen')">← Powrót</button>
+<h2 style="margin:20px 0">Terminarz klasy <span id="calendarClass"></span> – <span id="calendarSubjectLabel">Taniec</span></h2>
+
+<div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px"></div>
+</div>
+
+<!-- MODAL WYDARZENIA -->
+<div class="modal" id="eventModal">
+<div class="modalContent">
+<div class="modalHeader">Dodaj wydarzenie</div>
+<div class="modalBody">
+
+<div class="formRow">
+<div>Typ</div>
+<div>
+<select id="eventType">
+<option>Sprawdzian</option>
+<option>Kartkówka</option>
+<option>Odpowiedź ustna</option>
+<option>Zadanie domowe</option>
+<option>Projekt</option>
+</select>
+</div>
+</div>
+
+<div class="formRow">
+<div>Opis</div>
+<div>
+<input type="text" id="eventDesc">
+</div>
+</div>
+
+</div>
+<div class="modalBtns">
+<button class="btn greenBtn" onclick="saveEvent()">Zapisz</button>
+<button class="btn" onclick="closeModal('eventModal')">Anuluj</button>
+</div>
+</div>
+</div>
+
+<!-- HISTORIA FREKWENCJI -->
+<div id="chihuahua1d_attendanceHistory" class="screen panel">
+  <button class="btn" onclick="openScreen('lessonScreen')">← Powrót</button>
+  <h2 style="margin:20px 0">Frekwencja uczniów</h2>
+  <label style="display:block;margin-bottom:12px">Przedmiot: <select id="attendanceSubjectFilter" onchange="renderStudentAttendance()" style="padding:8px"><option>Taniec</option><option>Gimnastyka</option></select></label>
+  <div class="attendanceFilters">
+    <label>Wybierz klasę
+      <select id="attendanceClassFilter" onchange="attendanceClassChanged()">
+        <option value="">— wybierz klasę —</option>
+        <option value="1D">6d</option>
+        <option value="1D">2b</option>
+      </select>
+    </label>
+    <label>Wybierz ucznia
+      <select id="attendanceStudentFilter" onchange="renderStudentAttendance()" disabled>
+        <option value="">— najpierw wybierz klasę —</option>
+      </select>
+    </label>
+  </div>
+  <div id="historyList">
+    <p class="attendanceEmpty">Wybierz klasę i ucznia, aby zobaczyć jego frekwencję.</p>
+  </div>
+</div>
+
+</div>
+
+<!-- MODAL DODAWANIA LEKCJI -->
+<div class="modal" id="topicModal">
+  <div class="modalContent lessonModalContent">
+    <div class="modalHeader">Dodaj lekcję</div>
+    <div class="modalBody">
+      <div class="lessonFormRow"><label for="lessonDateInput">Data</label><input id="lessonDateInput" type="date"></div>
+      <div class="lessonFormRow"><label for="lessonNumberInput">Nr lekcji</label><select id="lessonNumberInput">
+        <option value="1">1 (08:00–08:45)</option><option value="2">2 (08:50–09:35)</option>
+        <option value="3">3 (09:45–10:30)</option><option value="4">4 (10:40–11:25)</option>
+        <option value="5">5 (11:45–12:30)</option><option value="6">6 (12:50–13:35)</option>
+        <option value="7">7 (13:45–14:30)</option><option value="8">8 (14:35–15:20)</option>
+        <option value="9">9</option>
+      </select></div>
+      <div class="lessonFormRow"><label>Rodzaj lekcji</label><div><label class="radioLine"><input type="radio" name="lessonKind" checked> Standardowa lekcja</label></div></div>
+      <div class="lessonFormRow"><label>Nauczyciel</label><div>Klara Jabłonowska</div></div>
+      <div class="lessonFormRow"><label>Klasa</label><div id="lessonClassModal"></div></div>
+      <div class="lessonFormRow"><label>Przedmiot</label><div id="lessonSubjectModal">Taniec</div></div>
+      <div class="lessonFormRow"><label for="lessonTopic">Temat</label><input type="text" id="lessonTopic" placeholder="Wpisz temat lekcji"></div>
+      <div class="lessonFormRow"><label></label><div class="mutedText">Po zatwierdzeniu przejdziesz do sprawdzania obecności.</div></div>
+    </div>
+    <div class="modalBtns">
+      <button class="btn greenBtn" onclick="saveTopic()">Zatwierdź i sprawdź obecność</button>
+      <button class="btn" onclick="closeModal('topicModal')">Anuluj</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL EDYCJI -->
+<div class="modal" id="editGradeModal">
+<div class="modalContent">
+<div class="modalHeader">Edytuj ocenę</div>
+<div class="modalBody">
+
+<div class="formRow">
+<div>Uczeń</div>
+<div id="editStudentName"></div>
+</div>
+
+<div class="formRow">
+<div>Kategoria</div>
+<div>
+<select id="editCategory">
+<option value="sprawdzian">Sprawdzian</option>
+<option value="kartkowka">Kartkówka</option>
+<option value="praca">Praca na lekcji</option>
+<option value="zadanie">Zadanie</option>
+<option value="aktywnosc">Aktywność</option>
+<option value="odpowiedz">Odpowiedź ustna</option>
+<option value="inna">Inna</option>
+<option value="srodroczna">Śródroczna</option>
+<option value="przewidywanaSrodroczna">Przewidywana śródroczna</option>
+<option value="przewidywanaRoczna">Przewidywana roczna</option>
+<option value="roczna">Roczna</option>
+</select>
+</div>
+</div>
+
+<div class="formRow">
+<div>Ocena</div>
+<div>
+<input type="text" id="editValue">
+</div>
+</div>
+
+<div class="formRow">
+<div>Opis</div>
+<div>
+<input type="text" id="editDesc">
+</div>
+</div>
+
+</div>
+<div class="modalBtns">
+<button class="btn greenBtn" onclick="saveEditedGrade()">Zapisz</button>
+<button class="btn deleteGradeBtn" onclick="deleteGrade()">Usuń ocenę</button>
+<button class="btn" onclick="closeModal('editGradeModal')">Zamknij</button>
+</div>
+</div>
+</div>
+
+<!-- MODAL OCEN -->
+<div class="modal" id="gradeModal">
+<div class="modalContent">
+<div class="modalHeader">Dodaj ocenę</div>
+<div class="modalBody">
+
+<div class="formRow">
+<div>Uczeń</div>
+<div id="studentName"></div>
+</div>
+
+<div class="formRow">
+<div>Kategoria</div>
+<div>
+<select id="gradeCategory">
+<option value="sprawdzian">Sprawdzian</option>
+<option value="kartkowka">Kartkówka</option>
+<option value="praca">Praca na lekcji</option>
+<option value="zadanie">Zadanie</option>
+<option value="aktywnosc">Aktywność</option>
+<option value="odpowiedz">Odpowiedź ustna</option>
+<option value="inna">Inna</option>
+<option value="srodroczna">Śródroczna</option>
+<option value="przewidywanaSrodroczna">Przewidywana śródroczna</option>
+<option value="przewidywanaRoczna">Przewidywana roczna</option>
+<option value="roczna">Roczna</option>
+<option value="srodroczna">Śródroczna</option>
+<option value="przewidywanaSrodroczna">Przewidywana śródroczna</option>
+<option value="przewidywanaRoczna">Przewidywana roczna</option>
+<option value="roczna">Roczna</option>
+</select>
+</div>
+</div>
+
+<div class="formRow">
+<div>Ocena</div>
+<div>
+<select id="gradeValue">
+<option>1</option>
+<option>1+</option>
+<option>1-</option>
+<option>2</option>
+<option>2+</option>
+<option>2-</option>
+<option>3</option>
+<option>3+</option>
+<option>3-</option>
+<option>4</option>
+<option>4+</option>
+<option>4-</option>
+<option>5</option>
+<option>5+</option>
+<option>5-</option>
+<option>6</option>
+<option>6-</option>
+<option>np</option>
+<option>nz</option>
+</select>
+</div>
+</div>
+
+<div class="formRow">
+<div>Opis</div>
+<div>
+<input type="text" id="gradeDesc">
+</div>
+</div>
+
+</div>
+<div class="modalBtns">
+<button class="btn greenBtn" onclick="saveGrade()">Zapisz</button>
+<button class="btn" onclick="closeModal('gradeModal')">Zamknij</button>
+</div>
+</div>
+</div>
+
+<!-- MODAL SERII -->
+<div class="modal" id="seriesModal">
+<div class="modalContent">
+<div class="modalHeader">Seryjne dodawanie ocen</div>
+<div class="modalBody">
+
+<div class="formRow">
+<div>Kategoria</div>
+<div>
+<select id="seriesCategory">
+<option value="sprawdzian">Sprawdzian</option>
+<option value="kartkowka">Kartkówka</option>
+<option value="praca">Praca na lekcji</option>
+<option value="zadanie">Zadanie</option>
+<option value="aktywnosc">Aktywność</option>
+<option value="odpowiedz">Odpowiedź ustna</option>
+<option value="inna">Inna</option>
+<option value="srodroczna">Śródroczna</option>
+<option value="przewidywanaSrodroczna">Przewidywana śródroczna</option>
+<option value="przewidywanaRoczna">Przewidywana roczna</option>
+<option value="roczna">Roczna</option>
+</select>
+</div>
+</div>
+
+<div class="formRow">
+<div>Opis</div>
+<div>
+<input type="text" id="seriesDesc">
+</div>
+</div>
+
+<br>
+
+<table class="table">
+<thead>
+<tr>
+<th>Nr</th>
+<th>Uczeń</th>
+<th>Ocena</th>
+</tr>
+</thead>
+<tbody id="seriesRows"></tbody>
+</table>
+
+</div>
+<div class="modalBtns">
+<button class="btn greenBtn" onclick="saveSeries()">Zatwierdź</button>
+<button class="btn" onclick="closeModal('seriesModal')">Zamknij</button>
+</div>
+</div>
+</div>
+<div id="messagesScreen" class="screen" style="display:none">
+    <div class="topbar">
+        <button onclick="goBackFromMessages()">← Powrót</button>
+        <h2>Wiadomości</h2>
+    </div>
+
+    <div style="padding:20px;max-width:900px;margin:auto">
+        <h3>Nowa wiadomość</h3>
+
+        <select id="messageRecipient"
+                style="width:100%;padding:10px;margin-bottom:15px">
+            <option value="ALL">Cała klasa 1D</option>
+            <option value="CLASS1D">Cała klasa 1D</option>
+            <option value="STUDENT">Jeden uczeń</option>
+        </select>
+
+        <select id="messageStudent"
+                style="width:100%;padding:10px;margin-bottom:15px;display:none">
+        </select>
+
+        <textarea id="teacherMessageBody"
+                  rows="5"
+                  placeholder="Treść wiadomości"
+                  style="width:100%;padding:10px;box-sizing:border-box">
+        </textarea>
+
+        <button onclick="sendTeacherMessage()"
+                style="margin-top:10px;padding:10px 16px">
+            Wyślij
+        </button>
+
+        <hr>
+
+        <h3>Rozmowy</h3>
+        <div id="teacherThreads">Brak zapisanych wiadomości.</div>
+    </div>
+</div>
+<script>
+// Wersja lokalna — dane są przechowywane wyłącznie w localStorage.
+const classes={
+  
+"1D":["Filip","Ania","Bartek","Hania"]
+};
+
+let currentSemester='1';
+
+
+const categoryWeights={
+sprawdzian:3,
+kartkowka:2,
+praca:1,
+zadanie:2,
+aktywnosc:1,
+odpowiedz:2,
+inna:1,
+srodroczna:0,
+przewidywanaSrodroczna:0,
+przewidywanaRoczna:0,
+roczna:0
+};
+
+let currentSubject=localStorage.getItem('chihuahua1d_currentSubject')||'Taniec';
+let gradesBySubject=JSON.parse(localStorage.getItem('chihuahua1d_gradesBySubject'))||{};
+if(!gradesBySubject.Taniec) gradesBySubject.Taniec=JSON.parse(localStorage.getItem('chihuahua1d_grades'))||{};
+if(!gradesBySubject.Gimnastyka) gradesBySubject.Gimnastyka={};
+let grades=gradesBySubject[currentSubject]||gradesBySubject.Taniec;
+const initialGradeSubject=document.getElementById('gradeSubjectSelect');
+if(initialGradeSubject) initialGradeSubject.value=currentSubject;
+console.log("TEST OCEN URUCHOMIONY");
+Object.keys(classes).forEach(cls=>{
+classes[cls].forEach(student=>{
+if(!grades[student]){
+grades[student]={1:[],2:[]};
+}
+});
+});
+let attendanceHistory=JSON.parse(localStorage.getItem('chihuahua1d_attendanceHistory'))||[];
+let calendarEvents=JSON.parse(localStorage.getItem('chihuahua1d_calendarEvents'))||{};
+
+let currentClass='';
+let currentStudent='';
+let currentLesson='';
+let editingStudent='';
+let editingIndex=null;
+let currentCalendarClass='';
+let currentCalendarSubject=localStorage.getItem('currentCalendarSubject')||'Taniec';
+let currentDay='';
+
+function saveData(){
+  gradesBySubject[currentSubject]=grades;
+  localStorage.setItem('chihuahua1d_gradesBySubject',JSON.stringify(gradesBySubject));
+  // Zachowujemy stary zapis matematyki dla zgodności z wcześniejszą wersją.
+  if(currentSubject==='Taniec') localStorage.setItem('chihuahua1d_grades',JSON.stringify(grades));
+  localStorage.setItem('chihuahua1d_currentSubject',currentSubject);
+  localStorage.setItem('chihuahua1d_attendanceHistory',JSON.stringify(attendanceHistory));
+  localStorage.setItem('chihuahua1d_calendarEvents',JSON.stringify(calendarEvents));
+  localStorage.setItem('lessonRecords',JSON.stringify(lessonRecords||[]));
+  localStorage.setItem('currentCalendarSubject',currentCalendarSubject||'Taniec');
+}
+function changeSubject(subject){
+  if(!['Taniec','Gimnastyka'].includes(subject)) return;
+  gradesBySubject[currentSubject]=grades;
+  currentSubject=subject;
+  grades=gradesBySubject[currentSubject]||(gradesBySubject[currentSubject]={});
+  Object.keys(classes).forEach(cls=>(classes[cls]||[]).forEach(student=>{
+    if(!grades[student]) grades[student]={1:[],2:[]};
+  }));
+  localStorage.setItem('chihuahua1d_currentSubject',currentSubject);
+  saveData();
+  const select=document.getElementById('gradeSubjectSelect');
+  if(select) select.value=currentSubject;
+  if(currentClass) openClass(currentClass);
+}
+
+function openScreen(id){
+document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='lessonScreen') renderLessonPlan();
+}
+function closeModal(id){
+    document.getElementById(id).style.display='none';
+}
+
+function sendTeacherMessage(){
+  const recipient=document.getElementById('messageRecipient').value;
+  const studentSelect=document.getElementById('messageStudent');
+  const body=document.getElementById('teacherMessageBody').value.trim();
+  if(!body){alert('Wpisz treść wiadomości.');return;}
+  const messages=JSON.parse(localStorage.getItem('chihuahua1d_teacherMessages')||'[]');
+  messages.push({
+    id:'msg_'+Date.now(),
+    recipient:recipient==='STUDENT'?(studentSelect.value||''):'Klasa 1D',
+    body,
+    date:new Date().toLocaleString('pl-PL')
+  });
+  localStorage.setItem('chihuahua1d_teacherMessages',JSON.stringify(messages));
+  document.getElementById('teacherMessageBody').value='';
+  renderTeacherMessages();
+  alert('Wiadomość została zapisana lokalnie.');
+}
+function loadTeacherThreads(){renderTeacherMessages();}
+function renderTeacherMessages(){
+  const box=document.getElementById('teacherThreads');
+  if(!box)return;
+  const messages=JSON.parse(localStorage.getItem('chihuahua1d_teacherMessages')||'[]');
+  box.innerHTML=messages.length?messages.slice().reverse().map(m=>
+    `<div class="historyBox"><b>${m.recipient}</b><div>${escapeHtml(m.body)}</div><small>${m.date}</small></div>`
+  ).join(''):'Brak zapisanych wiadomości.';
+}
+function escapeHtml(value){
+  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+
+function goBackFromMessages(){
+    openScreen('lessonScreen');
+}
+
+function goBackFromMessages(){
+    openScreen('lessonScreen');
+}
+
+function closeModal(id){
+  document.getElementById(id).style.display='none';
+}
+
+let lessonRecords = JSON.parse(localStorage.getItem('lessonRecords')) || [];
+let activeLessonRecordId = null;
+
+function saveLessonRecords(){
+  localStorage.setItem('lessonRecords', JSON.stringify(lessonRecords));
+}
+
+function renderLessonPlan(){
+  const box = document.getElementById('lessonPlanRows');
+  if(!box) return;
+  const today = new Date();
+  const dateText = today.toLocaleDateString('pl-PL');
+  document.getElementById('lessonPlanDate').innerText = dateText;
+  const plan = [
+    {className:'1D', subject:'Taniec'},
+    {className:'1D', subject:'Taniec'},
+    {className:'1D', subject:'Gimnastyka'},
+    {className:'1D', subject:'Gimnastyka'}
+  ];
+  const localDateKey = [
+    today.getFullYear(),
+    String(today.getMonth()+1).padStart(2,'0'),
+    String(today.getDate()).padStart(2,'0')
+  ].join('-');
+  const sameDate = value => {
+    if(!value) return false;
+    const text=String(value).trim();
+    if(text===dateText || text===localDateKey || text.slice(0,10)===localDateKey) return true;
+    if(/^\d{2}\.\d{2}\.\d{4}$/.test(text)) {
+      const [day,month,year]=text.split('.');
+      return `${year}-${month}-${day}`===localDateKey;
+    }
+    return false;
+  };
+  box.innerHTML = plan.map((item,index)=>{
+    const rec = [...lessonRecords].reverse().find(x=>
+      String(x.className).toUpperCase()===item.className &&
+      (x.subject||'Taniec')===item.subject && sameDate(x.date||x.dateISO)
+    );
+    // Starsze wersje zapisywały potwierdzoną obecność również w attendanceHistory.
+    const historyDone = attendanceHistory.some(h=>
+      String(h.className).toUpperCase()===item.className &&
+      (h.subject||'Taniec')===item.subject && sameDate(h.date) &&
+      Array.isArray(h.attendance) && h.attendance.length>0
+    );
+    const topicMark = rec && rec.topic ? '<span class="statusMark statusYes">✓</span>' : '<span class="statusMark statusNo">✕</span>';
+    const attendanceMark = (rec && rec.attendanceDone) || historyDone
+      ? '<span class="statusMark statusYes">✓</span>'
+      : '<span class="statusMark statusNo">✕</span>';
+    const started = rec && rec.topic ? 'lessonStarted' : '';
+    return `<tr class="${started}">
+      <td>${index+1}.</td><td>${item.className}</td><td>${item.subject}</td>
+      <td>${topicMark}</td><td>${attendanceMark}</td>
+      <td><button class="btn greenBtn" onclick="startLesson('${item.className}','${item.subject}')">Rozpocznij / wybierz</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function startLesson(className,subject='Taniec'){
+  currentLesson=className;
+  currentSubject=subject;
+  grades=gradesBySubject[currentSubject]||(gradesBySubject[currentSubject]={});
+  Object.keys(classes).forEach(cls=>(classes[cls]||[]).forEach(student=>{
+    if(!grades[student]) grades[student]={1:[],2:[]};
+  }));
+  const gradeSubjectSelect=document.getElementById('gradeSubjectSelect');
+  if(gradeSubjectSelect) gradeSubjectSelect.value=currentSubject;
+  localStorage.setItem('chihuahua1d_currentSubject',currentSubject);
+  document.getElementById('lessonClassModal').innerText=className;
+  document.getElementById('lessonSubjectModal').innerText=subject;
+  document.getElementById('lessonTopic').value='';
+  const dateInput=document.getElementById('lessonDateInput');
+  dateInput.value=new Date().toISOString().slice(0,10);
+  document.getElementById('topicModal').style.display='flex';
+}
+
+function saveTopic(){
+  const topic=document.getElementById('lessonTopic').value.trim();
+  if(!topic) return alert('Wpisz temat lekcji.');
+  const dateValue=document.getElementById('lessonDateInput').value;
+  if(!dateValue) return alert('Wybierz datę lekcji.');
+  const dateObj=new Date(dateValue+'T12:00:00');
+  const date=dateObj.toLocaleDateString('pl-PL');
+  const lessonNumber=document.getElementById('lessonNumberInput').value;
+  const record={
+    id:'lesson_'+Date.now(),
+    className:currentLesson,
+    subject:currentSubject,
+    teacher:'Klara Jabłonowska',
+    date:date,
+    dateISO:dateValue,
+    lessonNumber:lessonNumber,
+    topic:topic,
+    attendanceDone:false,
+    attendance:[]
+  };
+  lessonRecords.push(record);
+  activeLessonRecordId=record.id;
+  saveLessonRecords();
+  closeModal('topicModal');
+  openAttendanceForLesson(record);
+  renderLessonPlan();
+}
+
+function openAttendanceForLesson(record){
+  currentLesson=record.className;
+  activeLessonRecordId=record.id;
+  document.getElementById('lessonClassInfo').innerText=record.className;
+  document.getElementById('lessonDate').innerText=record.date;
+  document.getElementById('lessonNumberInfo').innerText=record.lessonNumber;
+  document.getElementById('lessonTopicInfo').innerText=record.topic;
+  document.getElementById('lessonSubjectInfo').innerText=record.subject||'Taniec';
+  const rows=document.getElementById('attendanceRows');
+  rows.innerHTML='';
+  (classes[currentLesson]||[]).forEach((student,index)=>{
+    if(!grades[student]) grades[student]={1:[],2:[]};
+    const saved=(record.attendance||[]).find(a=>a.student===student);
+    const status=saved?saved.status:'';
+    rows.innerHTML+=`<tr>
+      <td>${index+1}</td><td class="name">${student}</td>
+      <td class="attCell">${attendanceButton('ob','present',status==='present')}</td>
+      <td class="attCell">${attendanceButton('nb','absent',status==='absent')}</td>
+      <td class="attCell">${attendanceButton('sp','late',status==='late')}</td>
+      <td class="attCell">${attendanceButton('zw','excused',status==='excused')}</td>
+      <td><div class="chihuahua1d_grades">${grades[student][currentSemester].map(g=>`<div class="grade ${gradeClass(g.value)}">${g.value}</div>`).join('')}</div></td>
+    </tr>`;
+  });
+  openScreen('attendanceScreen');
+}
+
+function mark(btn,type){
+  const row=btn.closest('tr');
+  row.querySelectorAll('.attBtn').forEach(b=>b.classList.remove('present','absent','late','excused'));
+  btn.classList.add(type);
+}
+
+function attendanceButton(label,type,selected=false){
+  return `<button type="button" class="attBtn ${selected?type:''}" title="${label}" aria-label="${label}" onclick="mark(this,'${type}')"></button>`;
+}
+
+function finishAttendance(){
+  const rows=document.querySelectorAll('#attendanceRows tr');
+  const data=[];
+  let missing=[];
+  rows.forEach(r=>{
+    const student=r.children[1].innerText;
+    const selected=r.querySelector('.attBtn.present, .attBtn.absent, .attBtn.late, .attBtn.excused');
+    if(!selected){missing.push(student);return;}
+    let status='present';
+    if(selected.classList.contains('absent')) status='absent';
+    else if(selected.classList.contains('late')) status='late';
+    else if(selected.classList.contains('excused')) status='excused';
+    data.push({student,status});
+  });
+  if(missing.length){
+    alert('Zaznacz obecność dla każdego ucznia. Brak zaznaczenia: '+missing.join(', '));
+    return;
+  }
+  const record=lessonRecords.find(x=>x.id===activeLessonRecordId);
+  if(!record){alert('Nie znaleziono rozpoczętej lekcji.');return;}
+  record.attendance=data;
+  record.attendanceDone=true;
+  saveLessonRecords();
+  attendanceHistory.push({
+    className:record.className,
+    subject:record.subject||'Taniec',
+    date:record.date,
+    topic:record.topic,
+    attendance:data.map(a=>({student:a.student,status:
+      a.status==='present'?'obecny':a.status==='absent'?'nieobecny':a.status==='late'?'spóźnienie':'zwolnienie'
+    }))
+  });
+  saveData();
+  renderLessonPlan();
+  alert('Obecność została zatwierdzona.');
+  openScreen('lessonScreen');
+}
+
+function openAttendanceHistory(){
+  openScreen('chihuahua1d_attendanceHistory');
+  const classSelect=document.getElementById('attendanceClassFilter');
+  const studentSelect=document.getElementById('attendanceStudentFilter');
+  classSelect.value='';
+  studentSelect.innerHTML='<option value="">— najpierw wybierz klasę —</option>';
+  studentSelect.disabled=true;
+  document.getElementById('historyList').innerHTML='<p class="attendanceEmpty">Wybierz klasę i ucznia, aby zobaczyć jego frekwencję.</p>';
+}
+
+function attendanceClassChanged(){
+  const className=document.getElementById('attendanceClassFilter').value;
+  const studentSelect=document.getElementById('attendanceStudentFilter');
+  studentSelect.innerHTML='';
+  if(!className){
+    studentSelect.disabled=true;
+    studentSelect.innerHTML='<option value="">— najpierw wybierz klasę —</option>';
+    document.getElementById('historyList').innerHTML='<p class="attendanceEmpty">Wybierz klasę i ucznia, aby zobaczyć jego frekwencję.</p>';
+    return;
+  }
+  studentSelect.disabled=false;
+  studentSelect.innerHTML='<option value="">— wybierz ucznia —</option>'+(classes[className]||[]).map(name=>`<option value="${name}">${name}</option>`).join('');
+  document.getElementById('historyList').innerHTML='<p class="attendanceEmpty">Teraz wybierz ucznia.</p>';
+}
+
+function attendanceStatusClass(status){
+  if(status==='obecny'||status==='present'||status==='ob') return 'present';
+  if(status==='nieobecny'||status==='absent'||status==='nb') return 'absent';
+  if(status==='spóźnienie'||status==='spozniony'||status==='late'||status==='sp') return 'late';
+  if(status==='zwolnienie'||status==='zwolniony'||status==='excused'||status==='zw') return 'excused';
+  return '';
+}
+
+function renderStudentAttendance(){
+  const className=document.getElementById('attendanceClassFilter').value;
+  const student=document.getElementById('attendanceStudentFilter').value;
+  const subject=document.getElementById('attendanceSubjectFilter').value||'Taniec';
+  const box=document.getElementById('historyList');
+  if(!className||!student){
+    box.innerHTML='<p class="attendanceEmpty">Wybierz ucznia, aby zobaczyć jego frekwencję.</p>';
+    return;
+  }
+  // Liczymy wyłącznie lekcje wybranej klasy i przedmiotu.
+  const records=attendanceHistory
+    .filter(h=>(h.subject||'Taniec')===subject)
+    .filter(h=>String(h.className).toUpperCase()===className)
+    .filter(h=>(h.attendance||[]).some(a=>a.student===student))
+    // Zabezpieczenie przed podwójnymi wpisami z tych samych lekcji.
+    .filter((h,i,arr)=>arr.findIndex(x=>
+      String(x.className||'').toUpperCase()===String(h.className||'').toUpperCase() &&
+      (x.subject||'Taniec')===(h.subject||'Taniec') &&
+      String(x.dateISO||x.date||'')===String(h.dateISO||h.date||'') &&
+      String(x.topic||'')===String(h.topic||'')
+    )===i)
+    .sort((a,b)=>{
+      const da=new Date((a.date||'').split('.').reverse().join('-'));
+      const db=new Date((b.date||'').split('.').reverse().join('-'));
+      return da-db;
+    });
+  if(!records.length){
+    box.innerHTML=`<p class="attendanceEmpty">Nie ma jeszcze zapisanej frekwencji dla ucznia ${student} z klasy ${className.toLowerCase()} z przedmiotu ${subject}.</p>`;
+    return;
+  }
+
+  // ZW pomijamy w mianowniku, a SP liczymy jako obecność.
+  let presentCount=0;
+  let absentCount=0;
+  let lateCount=0;
+  let excusedCount=0;
+  records.forEach(h=>{
+    const item=(h.attendance||[]).find(a=>a.student===student);
+    if(!item) return;
+    const statusClass=attendanceStatusClass(item.status);
+    if(statusClass==='present') presentCount++;
+    else if(statusClass==='absent') absentCount++;
+    else if(statusClass==='late') lateCount++;
+    else if(statusClass==='excused') excusedCount++;
+  });
+  const countedLessons=presentCount+absentCount+lateCount;
+  const attendancePercent=countedLessons
+    ? ((presentCount+lateCount)/countedLessons*100).toFixed(1).replace('.',',')
+    : '—';
+
+  const rows=records.map(h=>{
+    const item=(h.attendance||[]).find(a=>a.student===student);
+    const statusClass=attendanceStatusClass(item.status);
+    const statusText=item.status||'—';
+    return `<tr>
+      <td>${h.date||'—'}</td>
+      <td>${h.topic||'—'}</td>
+      <td><span class="attendanceReadonlySquare ${statusClass}" title="${statusText}"></span></td>
+      <td>${statusText}</td>
+    </tr>`;
+  }).join('');
+  box.innerHTML=`
+    <div class="studentAttendanceCard">
+      <div class="studentAttendanceTitle"><span>${student} • klasa ${className.toLowerCase()} • ${subject}</span><span>Liczba zapisanych lekcji: ${records.length}</span></div>
+      <div class="attendanceStats">
+        <div class="attendancePercentBox">
+          <span class="attendancePercentLabel">Frekwencja ucznia z ${subject}</span>
+          <strong class="attendancePercentValue">${attendancePercent}${attendancePercent==='—'?'':'%'}</strong>
+          <span class="attendancePercentFormula">(${presentCount} obecności + ${lateCount} spóźnień) / (${presentCount} obecności + ${absentCount} nieobecności + ${lateCount} spóźnień)</span>
+        </div>
+        <div class="attendanceCounts">
+          <span><b>${presentCount}</b> obecności</span>
+          <span><b>${absentCount}</b> nieobecności</span>
+          <span><b>${lateCount}</b> spóźnień</span>
+          <span><b>${excusedCount}</b> zwolnień <small>(pominięte w obliczeniu)</small></span>
+        </div>
+      </div>
+      <table class="studentAttendanceGrid">
+        <thead><tr><th>Data</th><th>Temat lekcji</th><th>Status</th><th>Oznaczenie</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+    <div class="attendanceLegend">
+      <span><i class="attendanceReadonlySquare present"></i> OB – obecny</span>
+      <span><i class="attendanceReadonlySquare absent"></i> NB – nieobecny</span>
+      <span><i class="attendanceReadonlySquare late"></i> SP – spóźniony</span>
+      <span><i class="attendanceReadonlySquare excused"></i> ZW – zwolniony</span>
+    </div>`;
+}
+
+
+function gradeClass(value){
+  const v=String(value).toLowerCase();
+  if(v==='np')return 'gnp';
+  if(v==='nz')return 'gnz';
+  const n=parseInt(v,10);
+  return 'g'+(Number.isFinite(n)?Math.min(6,Math.max(1,n)):1);
+}
+function numericGrade(value){
+  if(value==='np'||value==='nz')return null;
+  const match=String(value).match(/[1-6]/);
+  if(!match)return null;
+  let n=Number(match[0]);
+  if(String(value).includes('+'))n+=0.5;
+  if(String(value).includes('-'))n-=0.25;
+  return n;
+}
+function averageFor(student,semesters){
+  const list=[];
+  (semesters||[]).forEach(sem=>(grades[student]?.[sem]||[]).forEach(g=>{
+    const n=numericGrade(g.value);
+    const counts=g.counts_in_average!==false && !['roczna','srodroczna','przewidywanaRoczna','przewidywanaSrodroczna'].includes(g.category);
+    if(n!==null&&counts)list.push({n,w:Number(g.weight)||categoryWeights[g.category]||1});
+  }));
+  if(!list.length)return '—';
+  const weight=list.reduce((s,x)=>s+x.w,0);
+  return (list.reduce((s,x)=>s+x.n*x.w,0)/weight).toFixed(2).replace('.',',');
+}
+function calculateAverage(student,semester){
+  return averageFor(student,[Number(semester)]);
+}
+function calculateYearAverage(student){
+  return averageFor(student,[1,2]);
+}
+function changeSemester(){
+  currentSemester=document.getElementById('semesterSelect').value;
+  if(currentClass)openClass(currentClass);
+}
+function openClass(className){
+  currentClass=className;
+  openScreen('classGrades');
+  document.getElementById('currentClassTitle').innerText=className;
+  const rows=document.getElementById('gradeRows');
+  const classStudents=classes[className]||[];
+  rows.innerHTML='';
+  classStudents.forEach((student,index)=>{
+    if(!grades[student])grades[student]={1:[],2:[]};
+    if(!Array.isArray(grades[student][1]))grades[student][1]=[];
+    if(!Array.isArray(grades[student][2]))grades[student][2]=[];
+    rows.innerHTML+=`<tr>
+      <td><button class="plusBtn" onclick="openGradeModal('${student}')">+</button></td>
+      <td>${index+1}</td><td class="name">${student}</td>
+      <td><div class="grades">${grades[student][currentSemester].map((g,i)=>`
+        <div class="grade ${gradeClass(g.value)}" onclick="editGrade('${student}',${i})" title="${escapeHtml(g.category)} | ${escapeHtml(g.desc||'')}">${escapeHtml(g.value)}</div>
+      `).join('')}</div></td>
+      <td>${calculateAverage(student,currentSemester)}</td>
+      <td>${calculateYearAverage(student)}</td>
+    </tr>`;
+  });
+  saveData();
+}
+function openGradeModal(student){
+  currentStudent=student;
+  document.getElementById('studentName').innerText=student;
+  document.getElementById('gradeValue').value='5';
+  document.getElementById('gradeDesc').value='';
+  document.getElementById('gradeCategory').value='sprawdzian';
+  document.getElementById('gradeModal').style.display='flex';
+}
+function saveGrade(){
+  const category=document.getElementById('gradeCategory').value;
+  const value=document.getElementById('gradeValue').value;
+  const desc=document.getElementById('gradeDesc').value.trim();
+  if(!currentStudent){alert('Nie wybrano ucznia.');return;}
+  const grade={
+    id:'grade_'+Date.now()+'_'+Math.random().toString(16).slice(2),
+    value:String(value),category,desc,
+    weight:categoryWeights[category]||1,
+    counts_in_average:!['roczna','srodroczna','przewidywanaRoczna','przewidywanaSrodroczna'].includes(category)
+  };
+  if(!grades[currentStudent])grades[currentStudent]={1:[],2:[]};
+  grades[currentStudent][currentSemester].push(grade);
+  saveData();
+  closeModal('gradeModal');
+  openClass(currentClass);
+}
+function editGrade(student,index){
+  editingStudent=student;editingIndex=index;
+  const grade=grades[student][currentSemester][index];
+  document.getElementById('editStudentName').innerText=student;
+  document.getElementById('editCategory').value=grade.category||'inna';
+  document.getElementById('editValue').value=grade.value;
+  document.getElementById('editDesc').value=grade.desc||'';
+  document.getElementById('editGradeModal').style.display='flex';
+}
+function saveEditedGrade(){
+  const grade=grades[editingStudent][currentSemester][editingIndex];
+  const newCategory=document.getElementById('editCategory').value;
+  grade.category=newCategory;
+  grade.value=document.getElementById('editValue').value;
+  grade.desc=document.getElementById('editDesc').value.trim();
+  grade.weight=categoryWeights[newCategory]||1;
+  grade.counts_in_average=!['roczna','srodroczna','przewidywanaRoczna','przewidywanaSrodroczna'].includes(newCategory);
+  saveData();closeModal('editGradeModal');openClass(currentClass);
+}
+function deleteGrade(){
+  if(!confirm(`Czy na pewno chcesz usunąć ocenę ${grades[editingStudent][currentSemester][editingIndex].value} ucznia ${editingStudent}?`))return;
+  grades[editingStudent][currentSemester].splice(editingIndex,1);
+  saveData();closeModal('editGradeModal');openClass(currentClass);
+}
+function openSeries(className){
+  currentClass=className;
+  const body=document.getElementById('seriesRows');
+  if(body){
+    body.innerHTML=(classes[className]||[]).map((student,i)=>`<tr><td>${i+1}</td><td>${student}</td><td><input id="series_${i}" placeholder="—" style="width:65px;padding:6px"></td></tr>`).join('');
+  }
+  document.getElementById('seriesModal').style.display='flex';
+}
+function saveSeries(){
+  const category=document.getElementById('seriesCategory').value;
+  const desc=document.getElementById('seriesDesc').value.trim();
+  (classes[currentClass]||[]).forEach((student,i)=>{
+    const value=document.getElementById('series_'+i)?.value.trim();
+    if(!value)return;
+    if(!grades[student])grades[student]={1:[],2:[]};
+    grades[student][currentSemester].push({
+      id:'grade_'+Date.now()+'_'+i,value,category,desc,
+      weight:categoryWeights[category]||1,
+      counts_in_average:!['roczna','srodroczna','przewidywanaRoczna','przewidywanaSrodroczna'].includes(category)
+    });
+  });
+  saveData();closeModal('seriesModal');openClass(currentClass);
+}
+function changeCalendarSubject(subject){
+  currentCalendarSubject=subject;
+  localStorage.setItem('currentCalendarSubject',subject);
+  const sel=document.getElementById('calendarSubjectSelect');if(sel)sel.value=subject;
+  if(currentCalendarClass)openCalendar(currentCalendarClass);
+}
+function openCalendar(className){
+  currentCalendarClass=className;
+  document.getElementById('calendarClass').innerText=className;
+  document.getElementById('calendarSubjectLabel').innerText=currentCalendarSubject;
+  document.getElementById('calendarSubjectSelect').value=currentCalendarSubject;
+  openScreen('calendarDaysScreen');
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const grid=document.getElementById('calendarGrid');
+  if(!grid)return;
+  const year=new Date().getFullYear(),month=new Date().getMonth();
+  const first=new Date(year,month,1).getDay();
+  const days=new Date(year,month+1,0).getDate();
+  const offset=(first+6)%7;
+  const monthName=new Date(year,month,1).toLocaleDateString('pl-PL',{month:'long',year:'numeric'});
+  let html=`<div class="calendarMonthTitle">${monthName}</div>`;
+  ['Pn','Wt','Śr','Cz','Pt','Sb','Nd'].forEach(d=>html+=`<div class="calendarWeekday">${d}</div>`);
+  for(let i=0;i<offset;i++)html+='<div class="calendarBlank"></div>';
+  for(let day=1;day<=days;day++){
+    const key=`${year}-${String(month+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`;
+    const events=calendarEvents[key]?.[currentCalendarSubject]||[];
+    html+=`<div class="calendarDayCard">
+      <div class="calendarDayTop"><b>${day}</b>
+        <button type="button" class="calendarAddBtn" title="Dodaj wydarzenie" aria-label="Dodaj wydarzenie ${day}" onclick="openEvent('${key}')">+</button>
+      </div>
+      <div class="calendarEventList">
+        ${events.map((e,i)=>`<div class="calendarEventItem">
+          <span class="calendarEventText"><b>${escapeHtml(e.type)}</b>${e.desc?`<small>${escapeHtml(e.desc)}</small>`:''}</span>
+          <button type="button" class="calendarDeleteBtn" title="Usuń wydarzenie" aria-label="Usuń wydarzenie" onclick="deleteCalendarEvent('${key}',${i})">×</button>
+        </div>`).join('')}
+      </div>
+    </div>`;
+  }
+  grid.innerHTML=html;
+}
+let selectedEventDate='';
+function openEvent(dateKey){
+  selectedEventDate=dateKey;
+  document.getElementById('eventType').value='Sprawdzian';
+  document.getElementById('eventDesc').value='';
+  document.querySelector('#eventModal .modalHeader').innerText='Dodaj wydarzenie — '+dateKey.split('-').reverse().join('.');
+  document.getElementById('eventModal').style.display='flex';
+}
+function deleteCalendarEvent(dateKey,index){
+  const events=calendarEvents[dateKey]?.[currentCalendarSubject];
+  if(!events||!events[index])return;
+  const event=events[index];
+  if(!confirm(`Czy na pewno usunąć wydarzenie „${event.type}” z dnia ${dateKey.split('-').reverse().join('.')}?`))return;
+  events.splice(index,1);
+  if(!events.length)delete calendarEvents[dateKey][currentCalendarSubject];
+  if(!Object.keys(calendarEvents[dateKey]||{}).length)delete calendarEvents[dateKey];
+  saveData();
+  renderCalendar();
+}
+function saveEvent(){
+  const type=document.getElementById('eventType').value;
+  const desc=document.getElementById('eventDesc').value.trim();
+  if(!selectedEventDate){alert('Wybierz dzień w terminarzu.');return;}
+  if(!calendarEvents[selectedEventDate])calendarEvents[selectedEventDate]={};
+  if(!calendarEvents[selectedEventDate][currentCalendarSubject])calendarEvents[selectedEventDate][currentCalendarSubject]=[];
+  calendarEvents[selectedEventDate][currentCalendarSubject].push({type,desc});
+  saveData();closeModal('eventModal');renderCalendar();
+}
+
+</script>
+<script>
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  if(u==='1D' && p==='Chihuahua'){
+    document.getElementById('loginOverlay').style.display='none';
+    document.getElementById('loginError').innerText='';
+  } else {
+    document.getElementById('loginError').innerText='Nieprawidłowy login lub hasło';
+  }
+}
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+  const gradeSel=document.getElementById('gradeSubjectSelect');
+  if(gradeSel)gradeSel.value=currentSubject;
+  const calSel=document.getElementById('calendarSubjectSelect');
+  if(calSel)calSel.value=currentCalendarSubject;
+  const semSel=document.getElementById('semesterSelect');
+  if(semSel)semSel.value=currentSemester;
+  renderLessonPlan();
+  renderTeacherMessages();
+});
+</script>
+</body></html>
