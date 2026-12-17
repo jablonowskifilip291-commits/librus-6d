@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Librus Uczeń</title>
+
+<style>
+*{
+    box-sizing:border-box;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    background:#000;
+    color:#fff;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    min-height:100vh;
+}
+
+/* GÓRNY PASEK */
+.top{
+    height:92px;
+    background:#111;
+    border-bottom:2px solid #383838;
+    display:flex;
+    align-items:center;
+    padding:0 24px;
+}
+
+.menu{
+    font-size:48px;
+    color:#35a8e0;
+    line-height:1;
+    cursor:pointer;
+}
+
+/* ODŚWIEŻANIE */
+.refresh{
+    height:90px;
+    background:#111;
+    border-bottom:2px solid #444;
+    display:flex;
+    align-items:center;
+    gap:18px;
+    padding:0 24px;
+    color:#aaa;
+    font-size:20px;
+}
+
+.refresh-icon{
+    color:#35a8e0;
+    font-size:42px;
+}
+
+/* AKTUALNOŚCI */
+.feed{
+    padding-bottom:95px;
+}
+
+.post{
+    border-bottom:2px solid #383838;
+    padding:0 25px 28px;
+    display:flex;
+    gap:25px;
+}
+
+.avatar{
+    width:82px;
+    height:82px;
+    min-width:82px;
+    border-radius:50%;
+    background:#3b3b3b;
+    margin-top:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:38px;
+}
+
+.post-content{
+    padding-top:12px;
+    flex:1;
+}
+
+.post-name{
+    font-size:28px;
+    font-weight:bold;
+    margin-bottom:20px;
+}
+
+.post-text{
+    font-size:27px;
+    line-height:1.35;
+}
+
+.post-small{
+    margin-top:20px;
+    color:#bbb;
+    font-size:21px;
+}
+
+/* NIEBIESKIE LINKI */
+.blue{
+    color:#269edb;
+}
+
+/* OCENA */
+.grade-card{
+    margin-top:25px;
+    background:#a92e91;
+    border-radius:18px;
+    min-height:130px;
+    display:flex;
+    align-items:center;
+    padding:20px 35px;
+}
+
+.grade-number{
+    width:110px;
+    font-size:70px;
+    font-weight:normal;
+}
+
+.grade-info{
+    font-size:28px;
+    line-height:1.35;
+}
+
+.grade-date{
+    font-weight:bold;
+}
+
+/* WYDARZENIE */
+.event-area{
+    margin-top:35px;
+    text-align:center;
+}
+
+.event-date{
+    font-size:26px;
+    margin-bottom:12px;
+}
+
+.event-row{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:18px;
+}
+
+.event-time{
+    font-size:25px;
+    line-height:3.2;
+}
+
+.event-box{
+    background:#3b3b3b;
+    border-radius:14px;
+    padding:15px 22px;
+    text-align:left;
+    min-width:440px;
+    font-size:25px;
+    position:relative;
+}
+
+.event-dot{
+    position:absolute;
+    right:20px;
+    top:20px;
+    width:25px;
+    height:25px;
+    border-radius:50%;
+    background:#ec50d5;
+}
+
+/* DOLNA NAWIGACJA */
+.bottom{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    height:95px;
+    background:#111;
+    border-top:2px solid #444;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    z-index:20;
+}
+
+.nav-icon{
+    color:#aaa;
+    font-size:39px;
+    text-align:center;
+}
+
+.nav-icon.active{
+    color:#35a8e0;
+}
+
+.nav-icon span{
+    display:block;
+    font-size:13px;
+    margin-top:5px;
+}
+
+/* TELEFON */
+@media(max-width:700px){
+
+    .top{
+        height:95px;
+    }
+
+    .refresh{
+        height:90px;
+        font-size:18px;
+    }
+
+    .post{
+        padding:0 20px 28px;
+        gap:18px;
+    }
+
+    .avatar{
+        width:72px;
+        height:72px;
+        min-width:72px;
+    }
+
+    .post-name{
+        font-size:22px;
+    }
+
+    .post-text{
+        font-size:21px;
+    }
+
+    .post-small{
+        font-size:17px;
+    }
+
+    .grade-card{
+        padding:16px 20px;
+        min-height:110px;
+    }
+
+    .grade-number{
+        width:85px;
+        font-size:60px;
+    }
+
+    .grade-info{
+        font-size:21px;
+    }
+
+    .event-date{
+        font-size:20px;
+    }
+
+    .event-box{
+        min-width:0;
+        width:70%;
+        font-size:19px;
+    }
+
+    .event-time{
+        font-size:19px;
+    }
+
+    .bottom{
+        height:85px;
+    }
+
+    .nav-icon{
+        font-size:30px;
+    }
+}
+
+<style>
+@media(max-width:700px){
+  .student-header{gap:8px;}
+  #studentPeriodTitle{font-size:17px;white-space:nowrap;}
+  #studentSemesterSelect{font-size:12px;max-width:82px;}
+}
+
+.calendar-month{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px;
+  font-size:22px;
+  font-weight:bold;
+}
+.calendar-month-btn{
+  width:45px;
+  height:45px;
+  border:0;
+  border-radius:12px;
+  background:#222;
+  color:#35a8e0;
+  font-size:32px;
+  cursor:pointer;
+}
+.calendar-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+  padding:0 14px;
+}
+.calendar-day-name{
+  text-align:center;
+  color:#888;
+  font-size:12px;
+  padding:5px 0;
+}
+.calendar-day{
+  min-height:46px;
+  background:#151515;
+  border-radius:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:15px;
+  cursor:pointer;
+}
+.calendar-day.empty{
+  background:transparent;
+  cursor:default;
+}
+.calendar-day.has-event{
+  background:#a92e91;
+  font-weight:bold;
+}
+.calendar-day.today{
+  outline:2px solid #35a8e0;
+}
+.calendar-events{
+  padding:16px 14px 110px;
+}
+.calendar-event{
+  background:#222;
+  border-radius:14px;
+  padding:15px;
+  margin-bottom:12px;
+}
+.calendar-event-date{
+  color:#35a8e0;
+  font-size:14px;
+  margin-bottom:6px;
+}
+.calendar-event-type{
+  font-size:18px;
+  font-weight:bold;
+}
+.calendar-event-subject{
+  margin-top:5px;
+}
+.calendar-event-description{
+  margin-top:5px;
+  color:#aaa;
+  font-size:14px;
+}
+.calendar-empty{
+  text-align:center;
+  color:#aaa;
+  padding:25px 10px;
+}
+@media(max-width:700px){
+  .calendar-month{font-size:19px;}
+  .calendar-day{min-height:42px;font-size:14px;}
+}
+
+
+/* Nowoczesny ekran wiadomości ucznia */
+#messagesScreen{background:#101116;color:#f5f5f7;min-height:100vh;padding-bottom:24px}
+#messagesScreen .student-header{position:sticky;top:0;z-index:3;background:#171820;border-bottom:1px solid #2c2e38;padding:16px 18px}
+#messagesScreen .student-title{font-size:20px;font-weight:800}
+#messagesScreen .messages-subtitle{color:#a7a9b5;font-size:13px;padding:0 20px 14px}
+#messagesScreen .messages-student-wrap{max-width:680px;margin:0 auto;padding:18px 16px}
+#messagesScreen .student-msg-intro{background:linear-gradient(135deg,#47205b,#a92e91);border-radius:18px;padding:18px;margin-bottom:18px;box-shadow:0 8px 24px #0004}
+#messagesScreen .student-msg-intro b{font-size:18px;display:block;margin-bottom:5px}
+#messagesScreen .student-thread-card{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:15px;margin:10px 0;border:1px solid #30323d;border-radius:15px;background:#1b1d26;color:#f6f6f8;cursor:pointer}
+#messagesScreen .student-thread-avatar{width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#a92e91;font-size:20px}
+#messagesScreen .student-thread-info{min-width:0;flex:1}
+#messagesScreen .student-thread-info b{display:block;font-size:15px}
+#messagesScreen .student-thread-info small{color:#a7a9b5;display:block;margin-top:5px}
+#messagesScreen .student-thread-arrow{font-size:23px;color:#c58bbd}
+#messagesScreen .student-chat-bubble{max-width:86%;padding:13px 15px;margin:10px 0;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 3px 12px #0002}
+#messagesScreen .student-chat-bubble.teacher{background:#252833;color:#f6f6f8;border-bottom-left-radius:5px;margin-right:auto}
+#messagesScreen .student-chat-bubble.student{background:#a92e91;color:white;border-bottom-right-radius:5px;margin-left:auto}
+#messagesScreen .student-chat-bubble small{display:block;opacity:.7;margin-top:8px;font-size:11px}
+#messagesScreen .student-reply-card{background:#1b1d26;border:1px solid #30323d;border-radius:16px;padding:14px;margin-top:18px}
+#messagesScreen .student-reply-card textarea{background:#11131a;color:#fff;border:1px solid #3b3d49;min-height:82px}
+#messagesScreen .student-reply-card button{background:#a92e91;color:white;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+#messagesScreen .student-empty{color:#a7a9b5;text-align:center;padding:28px 12px;background:#1b1d26;border:1px dashed #454753;border-radius:14px}
+
+
+#messagesScreen .student-new-message{background:#1b1d26;border:1px solid #454753;border-radius:16px;padding:14px;margin:0 0 16px}
+#messagesScreen .student-new-message input,#messagesScreen .student-new-message textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;border-radius:10px;background:#11131a;color:#fff;border:1px solid #3b3d49;font:inherit}
+#messagesScreen .student-new-message button{background:#a92e91;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<!-- GÓRNY PASEK -->
+<div class="top">
+    <div class="menu">☰</div>
+</div>
+
+<!-- ODŚWIEŻANIE -->
+<div class="refresh">
+    <div class="refresh-icon">⟳</div>
+    <div>Uaktualniono: kilka sekund temu</div>
+</div>
+
+<div class="feed">
+
+    <!-- REKLAMA -->
+    <div class="post">
+        <div class="avatar">☷</div>
+
+        <div class="post-content">
+            <div class="post-name">Portal Librus Rodzina</div>
+
+            <div class="post-text">
+                Świąteczny hit dla całej klasy
+                <br>
+                VR, AI, druk 3D i świąteczne wyzwania.
+                Warsztaty, które zachwycą całą klasę!
+                <span class="blue">Czytaj więcej</span>
+            </div>
+
+            <div class="post-small">
+                ⓘ Wiadomość reklamowa
+            </div>
+        </div>
+    </div>
+
+    <!-- OCENA -->
+    <div class="post">
+
+        <div class="avatar">👦</div>
+
+        <div class="post-content">
+
+            <div class="post-name">
+                Filip <span style="font-weight:normal;">• 19 godzin</span>
+            </div>
+
+            <div class="post-text">
+                Dodano ocenę
+            </div>
+
+            <div class="grade-card">
+
+                <div class="grade-number">6</div>
+
+                <div class="grade-info">
+                    <div class="grade-date">12.10, Matematyka</div>
+                    <div>Kartkówka</div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- WYDARZENIE -->
+    <div class="post">
+
+        <div class="avatar">👦</div>
+
+        <div class="post-content">
+
+            <div class="post-name">
+                Filip <span style="font-weight:normal;">• 1 dzień</span>
+            </div>
+
+            <div class="post-text">
+                Dodano zdarzenie
+            </div>
+
+            <div class="event-area">
+
+                <div class="event-date">
+                    Poniedziałek, 19 Października 2026
+                </div>
+
+                <div class="event-row">
+
+                    <div class="event-time">
+                        14:40<br>
+                        15:25
+                    </div>
+
+                    <div class="event-box">
+                        Sprawdzian<br>
+                        Przedmiot: Język angielski
+
+                        <div class="event-dot"></div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- KOLEJNA WIADOMOŚĆ -->
+    <div class="post">
+
+        <div class="avatar">ⓘ</div>
+
+        <div class="post-content">
+
+            <div class="post-name">
+                Portal Librus Rodzina
+            </div>
+
+            <div class="post-text">
+                Czytasz nasze artykuły na portalu albo w aplikacji?
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- DOLNA NAWIGACJA -->
+<div class="bottom">
+
+    <div class="nav-icon" onclick="backHome()">⌂<span>Start</span></div>
+    <div class="nav-icon" onclick="showGrades()">▦<span>Oceny</span></div>
+
+    <div class="nav-icon" onclick="showCalendar()">
+        ▣
+        <span>Terminarz</span>
+    </div>
+
+    <div class="nav-icon" onclick="showMessages()">✉<span>Wiadomości</span></div>
+
+    <div class="nav-icon" onclick="showBehaviorStudent()">♧<span>Zachowanie</span></div>
+    <div class="nav-icon" onclick="showAttendanceStudent()">◷<span>Frekwencja</span></div>
+
+    <div class="nav-icon">
+        ▥
+        <span>Więcej</span>
+    </div>
+
+</div>
+
+<!-- EKRAN ZACHOWANIA UCZNIA -->
+<div id="behaviorStudentScreen" class="student-screen behavior-student-screen" style="display:none;">
+  <div class="student-header">
+    <div class="back-button" onclick="backBehaviorStudent()">‹</div>
+    <div class="student-title" id="behaviorStudentTitle">Zachowanie - Okres 1</div>
+  </div>
+  <div class="behavior-student-period">
+    <button id="behaviorPeriod1" class="active" onclick="setBehaviorSemester('1')">Okres 1</button>
+    <button id="behaviorPeriod2" onclick="setBehaviorSemester('2')">Okres 2</button>
+  </div>
+  <div id="behaviorStudentList" class="behavior-student-list"><div class="behavior-student-empty">Ładowanie punktów zachowania...</div></div>
+  <div id="behaviorStudentFinal" class="behavior-student-final" style="display:none;"></div>
+</div>
+
+<!-- SZCZEGÓŁY WPISU Z ZACHOWANIA -->
+<div id="behaviorDetailScreen" class="student-screen behavior-detail-screen" style="display:none;">
+  <div class="student-header">
+    <div class="back-button" onclick="backBehaviorDetail()">‹</div>
+    <div class="student-title">Szczegóły zachowania</div>
+  </div>
+  <div id="behaviorDetailCard" class="behavior-detail-card"></div>
+  <div id="behaviorDetailRows" class="behavior-detail-box"></div>
+</div>
+
+<!-- EKRAN FREKWENCJI UCZNIA -->
+<div id="attendanceStudentScreen" class="student-screen" style="display:none;background:#000;min-height:100vh;color:#eee;">
+  <div class="student-header"><div class="back-button" onclick="backAttendanceStudent()">‹</div><div class="student-title">Frekwencja</div></div>
+  <div style="padding:14px 16px 2px;display:flex;gap:8px;align-items:center;">
+    <button type="button" class="subject-switch active" id="attendanceMathButton" onclick="setAttendanceSubject('Matematyka')">Matematyka</button>
+    <button type="button" class="subject-switch" id="attendancePhysicsButton" onclick="setAttendanceSubject('Fizyka')">Fizyka</button>
+  </div>
+  <div id="attendanceSummary" style="margin:14px 16px;padding:16px;border-radius:12px;background:#292929;display:flex;justify-content:space-around;gap:8px;text-align:center;flex-wrap:wrap;">
+    <div><div id="attendancePercent" style="font-size:30px;color:#27a9e0;font-weight:600;">—%</div><small>Frekwencja</small></div>
+    <div><div id="attendancePresent" style="font-size:25px;color:#48bd78;">0</div><small>Obecności</small></div>
+    <div><div id="attendanceAbsent" style="font-size:25px;color:#e66b79;">0</div><small>Nieobecności</small></div>
+    <div><div id="attendanceLate" style="font-size:25px;color:#e6b84e;">0</div><small>Spóźnienia</small></div>
+  </div>
+  <div id="attendanceStudentList" style="padding:0 16px 30px;"><div class="behavior-student-empty">Ładowanie frekwencji...</div></div>
+</div>
+<div id="attendanceDetailScreen" class="student-screen" style="display:none;background:#000;min-height:100vh;color:#ddd;">
+  <div class="student-header"><div class="back-button" onclick="backAttendanceDetail()">‹</div><div class="student-title">Szczegóły frekwencji</div></div>
+  <div id="attendanceDetailCard" style="margin:22px auto 28px;width:82%;max-width:560px;border-radius:14px;overflow:hidden;background:#3a3a3a;"></div>
+  <div id="attendanceDetailRows" style="border-top:1px solid #555;"></div>
+</div>
+
+<!-- EKRAN OCEN -->
+<div id="gradesScreen" class="student-screen">
+  <div class="student-header">
+    <div class="back-button" onclick="backHome()">‹</div>
+    <div class="student-title">Oceny</div>
+  </div>
+  <div style="padding:14px 16px 4px;">
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
+      <button type="button" class="subject-switch active" id="mathSubjectButton" onclick="openStudentSubject('Matematyka')">Matematyka</button>
+      <button type="button" class="subject-switch" id="physicsSubjectButton" onclick="openStudentSubject('Fizyka')">Fizyka</button>
+      <span style="flex:1"></span>
+      <button type="button" class="subject-switch active" id="semester1Button" onclick="setStudentSemester('1')">1. okres</button>
+      <button type="button" class="subject-switch" id="semester2Button" onclick="setStudentSemester('2')">2. okres</button>
+    </div>
+    <div class="student-title" id="studentPeriodTitle" style="font-size:17px;margin:8px 0 12px;">Matematyka - Okres 1</div>
+  </div>
+  <div class="average-card">
+    <div><div class="average-label">Średnia ocen</div><div class="average-number" id="semesterAverage">-</div></div>
+    <div id="yearAverageBox" style="display:none;"><div class="average-label">Średnia roczna</div><div class="average-number" id="yearAverage">-</div></div>
+  </div>
+  <div class="grade-list" id="gradeList"><div style="text-align:center;color:#aaa;padding:30px 10px;">Ładowanie ocen...</div></div>
+</div>
+
+<!-- SZCZEGÓŁY OCENY -->
+<div id="gradeDetailScreen" class="student-screen">
+
+  <div class="student-header">
+    <div class="back-button" onclick="backGrades()">‹</div>
+    <div class="student-title">Szczegóły oceny</div>
+  </div>
+
+  <div class="detail-grade-card">
+    <div class="detail-grade-number" id="detailGradeNumber">-</div>
+    <div>
+      <div class="detail-subject" id="detailSubject">Matematyka</div>
+      <div class="detail-category" id="detailCategory">-</div>
+    </div>
+  </div>
+
+  <div class="detail-box">
+
+    <div class="detail-row">
+      <span>Ocena</span>
+      <b id="detailGradeValue">-</b>
+    </div>
+    <div class="detail-row" id="detailPreviousGradeRow" style="display:none;">
+      <span>Ocena przed poprawą</span>
+      <b id="detailPreviousGradeValue">-</b>
+    </div>
+
+    <div class="detail-row">
+      <span>Opis</span>
+      <b id="detailDescription">Brak opisu</b>
+    </div>
+
+    <div class="detail-row">
+      <span>Kategoria</span>
+      <b id="detailCategoryRow">-</b>
+    </div>
+
+    <div class="detail-row">
+      <span>Nauczyciel</span>
+      <b id="detailTeacher">Filip Jabłonowski</b>
+    </div>
+
+    <div class="detail-row">
+      <span>Liczy się do średniej</span>
+      <b id="detailCounts">-</b>
+    </div>
+
+    <div class="detail-row">
+      <span>Waga</span>
+      <b id="detailWeight">-</b>
+    </div>
+
+  </div>
+
+</div>
+
+
+<style>
+.student-screen{
+  display:none;
+  min-height:100vh;
+  background:#000;
+  color:#fff;
+  padding-bottom:30px;
+}
+
+.student-header{
+  height:90px;
+  background:#111;
+  border-bottom:2px solid #383838;
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+}
+
+.subject-switcher{display:flex;gap:6px;flex-wrap:wrap;margin-left:10px}
+.subject-switch{border:1px solid #444;border-radius:9px;padding:8px 11px;background:#222;color:#ddd;font-weight:700;cursor:pointer}
+.subject-switch.active{background:#176b98;border-color:#35a8e0;color:#fff}
+@media(max-width:700px){
+  .student-header{height:auto;min-height:90px;flex-wrap:wrap;padding:12px;gap:8px}
+  .subject-switcher{margin-left:0}
+  .subject-switch{padding:7px 9px;font-size:12px}
+  #studentPeriodTitle{font-size:17px;white-space:nowrap}
+  #studentSemesterSelect{font-size:12px;max-width:90px}
+}
+
+.back-button{
+  font-size:55px;
+  color:#35a8e0;
+  width:55px;
+  cursor:pointer;
+}
+
+.student-title{
+  font-size:24px;
+  font-weight:bold;
+}
+
+.average-card{
+  margin:25px 18px;
+  padding:22px;
+  background:#a92e91;
+  border-radius:18px;
+  display:flex;
+  justify-content:space-around;
+  text-align:center;
+}
+
+.average-label{
+  font-size:16px;
+  color:#ddd;
+}
+
+.average-number{
+  font-size:38px;
+  font-weight:bold;
+  margin-top:5px;
+}
+
+.grade-list{
+  padding:0 18px;
+}
+
+.student-grade{
+  background:#a92e91;
+  border-radius:18px;
+  min-height:100px;
+  margin-bottom:15px;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  cursor:pointer;
+}
+
+.grade-big{
+  font-size:55px;
+  width:80px;
+}
+
+.grade-text{
+  display:flex;
+  flex-direction:column;
+  font-size:19px;
+  gap:7px;
+}
+
+.grade-text span{
+  color:#ddd;
+  font-size:15px;
+}
+
+.grade-arrow{
+  margin-left:auto;
+  font-size:40px;
+  color:#ddd;
+}
+
+/* Fizyka: różowa średnia, kafelki ocen i szczegóły oceny */
+#gradesScreen .average-card.physics-pink,
+#gradesScreen .student-grade.physics-pink,
+#gradeDetailScreen .detail-grade-card.physics-pink{
+  background:#e65a9b;
+}
+
+.detail-grade-card{
+  margin:25px 18px;
+  padding:25px;
+  background:#a92e91;
+  border-radius:18px;
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.detail-grade-number{
+  font-size:70px;
+}
+
+.detail-subject{
+  font-size:23px;
+  font-weight:bold;
+}
+
+.detail-category{
+  margin-top:8px;
+  color:#ddd;
+  font-size:17px;
+}
+
+.detail-box{
+  margin:0 18px;
+  background:#151515;
+  border-radius:18px;
+  overflow:hidden;
+}
+
+.detail-row{
+  min-height:65px;
+  padding:15px 18px;
+  border-bottom:1px solid #383838;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.detail-row span{
+  color:#aaa;
+}
+
+.detail-row b{
+  text-align:right;
+}
+
+@media(max-width:700px){
+  .student-title{
+    font-size:20px;
+  }
+
+  .average-card{
+    margin:20px 14px;
+  }
+
+  .grade-list{
+    padding:0 14px;
+  }
+
+  .detail-box{
+    margin:0 14px;
+  }
+
+  .detail-row{
+    font-size:15px;
+  }
+}
+
+/* MODUŁ ZACHOWANIE – widok ucznia */
+.behavior-student-screen{background:#000;color:#f5f5f5;min-height:100vh;padding-bottom:24px;}
+.behavior-student-list{padding:30px 16px 36px;display:flex;flex-direction:column;gap:28px;}
+.behavior-student-card{cursor:pointer;background:#38539f;border-radius:17px;min-height:104px;box-sizing:border-box;padding:18px 17px;display:flex;align-items:center;gap:20px;color:#fff;}
+.behavior-student-points{width:118px;flex:0 0 118px;text-align:center;font-size:34px;font-weight:400;line-height:1.1;overflow-wrap:anywhere;}
+.behavior-student-main{min-width:0;flex:1;display:flex;flex-direction:column;gap:7px;}
+.behavior-student-meta{font-size:17px;font-weight:700;line-height:1.3;overflow-wrap:anywhere;}
+.behavior-student-description{font-size:16px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.behavior-student-final{cursor:pointer;margin:0 16px 20px;background:#38539f;border-radius:17px;min-height:104px;padding:18px;display:flex;align-items:center;gap:16px;box-sizing:border-box;color:#fff;}
+.behavior-student-final-grade{width:105px;flex:0 0 105px;text-align:center;font-size:34px;}
+.behavior-student-final-main{min-width:0;flex:1;text-align:center;}
+.behavior-student-final-title{font-size:17px;font-weight:700;margin-bottom:7px;}
+.behavior-student-final-name{font-size:16px;}
+.behavior-student-period{display:flex;gap:8px;padding:15px 16px 0;}
+.behavior-student-period button{border:0;border-radius:9px;padding:8px 13px;background:#252525;color:#ddd;font-weight:700;}
+.behavior-student-period button.active{background:#38539f;color:#fff;}
+.behavior-student-empty{text-align:center;color:#aaa;padding:35px 18px;font-size:15px;}
+.behavior-detail-screen{background:#000;color:#f5f5f5;min-height:100vh;padding-bottom:30px;}
+.behavior-detail-card{margin:25px 16px;padding:24px 18px;background:#38539f;border-radius:17px;display:flex;align-items:center;gap:22px;color:#fff;}
+.behavior-detail-value{width:100px;flex:0 0 100px;text-align:center;font-size:42px;overflow-wrap:anywhere;}
+.behavior-detail-heading{font-size:20px;font-weight:700;line-height:1.35;}
+.behavior-detail-sub{font-size:15px;color:#e3e8fa;margin-top:7px;}
+.behavior-detail-box{margin:0 16px;background:#151515;border-radius:16px;overflow:hidden;}
+.behavior-detail-row{min-height:58px;padding:14px 17px;border-bottom:1px solid #383838;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;box-sizing:border-box;}
+.behavior-detail-row:last-child{border-bottom:0;}
+.behavior-detail-row span{color:#aaa;flex:0 0 38%;}
+.behavior-detail-row b{text-align:right;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;}
+@media(max-width:420px){.behavior-detail-card{gap:10px;padding:19px 10px}.behavior-detail-value{width:78px;flex-basis:78px;font-size:36px}.behavior-detail-heading{font-size:17px}.behavior-detail-row{font-size:14px;padding:13px 12px}}
+@media(max-width:420px){.behavior-student-card{gap:10px;padding:16px 10px}.behavior-student-points{width:78px;flex-basis:78px;font-size:31px}.behavior-student-meta{font-size:15px}.behavior-student-description{font-size:14px}.behavior-student-list{gap:22px;padding-left:14px;padding-right:14px}.behavior-student-final-grade{width:78px;flex-basis:78px}}
+
+</style>
+
+
+<script>
+    const SUPABASE_URL = "https://qtrwwlvtfcdsywrnxxaz.supabase.co";
+const SUPABASE_KEY = "sb_publishable_hkp4ffjUEGd6Fxo5c6u4pA_3mZAusvA";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+let currentStudentGrades = [];
+let currentSelectedGrade = null;
+let studentSemester = '1';
+let currentStudentSubject = 'Matematyka';
+const STUDENT_NAME = 'Tomek';
+const STUDENT_CLASS = '6d';
+const STUDENT_ACCESS_TOKEN = 'Mhf7wkiuvN-SlMFonHUVlIjS_8II1Pw8Uqws1VhyIh4';
+let cachedStudentGrades = null;
+
+async function fetchStudentGrades(forceRefresh = false) {
+  if (cachedStudentGrades && !forceRefresh) return cachedStudentGrades;
+  const response = await fetch('https://qtrwwlvtfcdsywrnxxaz.supabase.co/functions/v1/librus-student-grades', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY },
+    body: JSON.stringify({ token: STUDENT_ACCESS_TOKEN })
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || 'Nie udało się pobrać ocen.');
+  cachedStudentGrades = Array.isArray(payload.grades) ? payload.grades : [];
+  return cachedStudentGrades;
+}
+
+function openStudentSubject(subject){
+  currentStudentSubject = subject;
+  document.getElementById('gradesScreen').style.display='block';
+  document.getElementById('gradeDetailScreen').style.display='none';
+  document.getElementById('studentPeriodTitle').textContent = subject + ' - Okres ' + studentSemester;
+  document.getElementById('mathSubjectButton').classList.toggle('active', subject === 'Matematyka');
+  document.getElementById('physicsSubjectButton').classList.toggle('active', subject === 'Fizyka');
+  loadStudentGrades();
+}
+
+async function loadStudentGrades(){
+  const physicsMode = currentStudentSubject === "Fizyka";
+  const averageCard = document.querySelector("#gradesScreen .average-card");
+  if(averageCard) averageCard.classList.toggle("physics-pink", physicsMode);
+  const list = document.getElementById("gradeList");
+  const averageNumbers = document.querySelectorAll("#gradesScreen .average-number");
+
+  list.innerHTML = `
+    <div style="text-align:center;color:#aaa;padding:30px 10px;">
+      Ładowanie ocen...
+    </div>`;
+
+  try {
+    const data = await fetchStudentGrades(true);
+
+    currentStudentGrades = (data || []).filter(item => {
+      const semester = item.semester == null ? '1' : String(item.semester);
+      const subject = String(item.subject || 'Matematyka').trim();
+      return subject === currentStudentSubject && semester === studentSemester;
+    });
+
+    if(currentStudentGrades.length === 0){
+      list.innerHTML = `
+        <div style="text-align:center;color:#aaa;padding:30px 10px;">
+          Brak ocen z ${escapeHtml(currentStudentSubject)}.
+        </div>`;
+      averageNumbers.forEach(el => el.textContent = "-");
+      return;
+    }
+
+    list.innerHTML = "";
+
+    const correctionByOriginal = new Map(currentStudentGrades.filter(x => x.retake_of).map(x => [x.retake_of, x]));
+    currentStudentGrades.forEach(item => {
+      if(item.retake_of){
+        const original=currentStudentGrades.find(x=>x.id===item.retake_of);
+        if(original) item.original_grade=original.grade;
+      }
+    });
+    const visibleStudentGrades=currentStudentGrades.filter(item => !correctionByOriginal.has(item.id));
+    visibleStudentGrades.forEach((item) => {
+      const index=currentStudentGrades.indexOf(item);
+      const card = document.createElement("div");
+      card.className = "student-grade" + (physicsMode ? " physics-pink" : "");
+      card.onclick = () => showGradeDetail(index);
+
+      card.innerHTML = `
+        <div class="grade-big">${escapeHtml(item.grade)}${item.retake_of?'*':''}</div>
+        <div class="grade-text">
+          <b>${escapeHtml(item.category || "Brak kategorii")}</b>
+          <span>${escapeHtml(item.description || "Brak opisu")}</span>
+        </div>
+        <div class="grade-arrow">›</div>
+      `;
+
+      list.appendChild(card);
+    });
+
+    function calculateAverage(gradesList){
+      let weightedSum = 0;
+      let totalWeight = 0;
+
+      gradesList.forEach(item => {
+        if(item.counts_in_average !== true) return;
+
+        const gradeText = String(item.grade).trim();
+        let value = null;
+
+        if(gradeText === "np" || gradeText === "nz"){
+          return;
+        } else if(gradeText.includes("+")){
+          value = parseInt(gradeText) + 0.25;
+        } else if(gradeText.includes("-")){
+          value = parseInt(gradeText) - 0.25;
+        } else {
+          value = parseFloat(gradeText);
+        }
+
+        const weight = Number(item.weight);
+
+        if(!Number.isFinite(value) || !Number.isFinite(weight) || weight <= 0) return;
+
+        weightedSum += value * weight;
+        totalWeight += weight;
+      });
+
+      if(totalWeight === 0) return null;
+      return weightedSum / totalWeight;
+    }
+
+    const semesterAverage = calculateAverage(currentStudentGrades);
+
+    if(averageNumbers[0]){
+      averageNumbers[0].textContent =
+        semesterAverage === null ? "-" : semesterAverage.toFixed(2).replace(".", ",");
+    }
+
+    const yearAverageBox = document.getElementById("yearAverageBox");
+
+    if(studentSemester === "2"){
+      if(yearAverageBox) yearAverageBox.style.display = "";
+
+      const allGrades = (data || []).filter(item => {
+        const semester = item.semester == null ? "1" : String(item.semester);
+        const subject = String(item.subject || 'Matematyka').trim();
+        return subject === currentStudentSubject && (semester === "1" || semester === "2");
+      });
+
+      const yearlyAverage = calculateAverage(allGrades);
+
+      if(averageNumbers[1]){
+        averageNumbers[1].textContent =
+          yearlyAverage === null ? "-" : yearlyAverage.toFixed(2).replace(".", ",");
+      }
+    } else {
+      if(yearAverageBox) yearAverageBox.style.display = "none";
+    }
+
+  } catch(error) {
+    console.error("Błąd pobierania ocen:", error);
+
+    list.innerHTML = `
+      <div style="text-align:center;color:#ff7777;padding:30px 10px;">
+        Nie udało się pobrać ocen.
+      </div>`;
+
+    averageNumbers.forEach(el => el.textContent = "-");
+  }
+}
+
+    function setStudentSemester(value){
+      studentSemester = String(value);
+      const title = document.getElementById("studentPeriodTitle");
+      if(title){ title.textContent = currentStudentSubject + " - Okres " + studentSemester; }
+      document.getElementById("semester1Button").classList.toggle("active", studentSemester === "1");
+      document.getElementById("semester2Button").classList.toggle("active", studentSemester === "2");
+      loadStudentGrades();
+    }
+
+function escapeHtml(value){
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+}
+
+function showGrades(){
+  document.querySelector('.feed').style.display='none';
+  document.getElementById('gradesScreen').style.display='block';
+  document.getElementById('gradeDetailScreen').style.display='none';
+  document.getElementById('calendarScreen').style.display='none';
+  document.getElementById('messagesScreen').style.display='none';
+  document.querySelector('.bottom').style.display='none';
+  window.scrollTo(0,0);
+  document.getElementById('studentPeriodTitle').textContent = currentStudentSubject + ' - Okres ' + studentSemester;
+  document.getElementById('mathSubjectButton').classList.toggle('active', currentStudentSubject === 'Matematyka');
+  document.getElementById('physicsSubjectButton').classList.toggle('active', currentStudentSubject === 'Fizyka');
+  document.getElementById('semester1Button').classList.toggle('active', studentSemester === '1');
+  document.getElementById('semester2Button').classList.toggle('active', studentSemester === '2');
+  loadStudentGrades();
+  loadStudentSubjectAverages();
+}
+
+async function loadStudentSubjectAverages(){
+  try {
+    const allGrades = await fetchStudentGrades();
+    for(const [subject,id] of [['Matematyka','mathAverage'],['Fizyka','physicsAverage']]){
+      const list=(allGrades||[]).filter(g=>g.subject===subject && g.counts_in_average===true && !['np','nz'].includes(String(g.grade).trim()));
+      let sum=0,w=0;
+      list.forEach(g=>{let v=parseFloat(String(g.grade).replace(',','.'));let wt=Number(g.weight)||1;if(Number.isFinite(v)){sum+=v*wt;w+=wt;}});
+      const el=document.getElementById(id); if(el) el.textContent=w?(sum/w).toFixed(2).replace('.',','):'-';
+    }
+  } catch(error) {
+    console.error('Błąd pobierania średnich:', error);
+  }
+}
+
+function showGradeDetail(index){
+  currentSelectedGrade = currentStudentGrades[index];
+
+  if(!currentSelectedGrade) return;
+
+  document.querySelector("#gradeDetailScreen .detail-grade-card")?.classList.toggle("physics-pink", String(currentSelectedGrade.subject || "").trim() === "Fizyka");
+  document.getElementById("detailGradeNumber").textContent = currentSelectedGrade.grade + (currentSelectedGrade.retake_of ? "*" : "");
+  document.getElementById("detailGradeValue").textContent = currentSelectedGrade.grade + (currentSelectedGrade.retake_of ? "*" : "");
+  const previousRow=document.getElementById('detailPreviousGradeRow');
+  const previousValue=document.getElementById('detailPreviousGradeValue');
+  if(previousRow && previousValue){
+    if(currentSelectedGrade.retake_of && currentSelectedGrade.original_grade!==undefined){previousValue.textContent=currentSelectedGrade.original_grade;previousRow.style.display='';}
+    else{previousValue.textContent='-';previousRow.style.display='none';}
+  }
+  document.getElementById("detailSubject").textContent = currentSelectedGrade.subject || "Matematyka";
+
+  document.getElementById("detailCategory").textContent =
+    currentSelectedGrade.category || "Brak kategorii";
+
+  document.getElementById("detailCategoryRow").textContent =
+    currentSelectedGrade.category || "Brak kategorii";
+
+  document.getElementById("detailDescription").textContent =
+    currentSelectedGrade.description || "Brak opisu";
+
+  document.getElementById("detailTeacher").textContent =
+    currentSelectedGrade.teacher || "Brak danych";
+
+  document.getElementById("detailCounts").textContent =
+    currentSelectedGrade.counts_in_average === true ? "Tak" :
+    currentSelectedGrade.counts_in_average === false ? "Nie" :
+    "Brak danych";
+
+  document.getElementById("detailWeight").textContent =
+    currentSelectedGrade.weight ?? "Brak danych";
+
+  document.getElementById('gradesScreen').style.display='none';
+  document.getElementById('gradeDetailScreen').style.display='block';
+}
+
+function backGrades(){
+  document.getElementById('gradeDetailScreen').style.display='none';
+  document.getElementById('gradesScreen').style.display='block';
+}
+
+function backHome(){
+  document.getElementById('gradesScreen').style.display='none';
+  document.getElementById('gradeDetailScreen').style.display='none';
+  document.querySelector('.feed').style.display='block';
+  document.querySelector('.bottom').style.display='flex';
+}
+
+
+
+let activeStudentThreadId = null;
+async function studentMessagesRequest(action, extra = {}) {
+  const response = await fetch('https://qtrwwlvtfcdsywrnxxaz.supabase.co/functions/v1/librus-student-grades', {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_KEY },
+    body: JSON.stringify({ token: STUDENT_ACCESS_TOKEN, action, ...extra })
+  });
+  const payload = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(payload.error || 'Nie udało się wykonać operacji.');
+  return payload;
+}
+function showMessages(){
+  document.querySelector('.feed').style.display='none';
+  document.getElementById('gradesScreen').style.display='none';
+  document.getElementById('gradeDetailScreen').style.display='none';
+  document.getElementById('calendarScreen').style.display='none';
+  document.getElementById('messagesScreen').style.display='block';
+  document.querySelector('.bottom').style.display='none';
+  document.getElementById('studentReplyBox').style.display='none';
+  document.getElementById('studentNewMessageBox').style.display='none';
+  loadMartaMessages();
+}
+function backMessages(){
+  document.getElementById('messagesScreen').style.display='none';
+  backHome();
+}
+async function loadMartaMessages(){
+  activeStudentThreadId=null;
+  document.getElementById('studentReplyBox').style.display='none';
+  document.getElementById('studentNewMessageBox').style.display='none';
+  const subtitle=document.getElementById('studentMessagesSubtitle'); if(subtitle) subtitle.textContent='Skrzynka odbiorcza';
+  const box=document.getElementById('studentMessagesList');
+  box.innerHTML='<div class="student-empty">Ładowanie wiadomości…</div>';
+  try {
+    const payload=await studentMessagesRequest('list_threads');
+    const threads=payload.threads||[];
+    if(!threads.length){box.innerHTML='<div class="student-empty">📭<br><b>Nie masz jeszcze wiadomości</b><br><small>Możesz rozpocząć nową rozmowę z nauczycielem.</small></div>';return;}
+    box.innerHTML=threads.map(th=>`<button class="student-thread-card" onclick="openMartaThread('${th.id}')"><div class="student-thread-avatar">✉</div><div class="student-thread-info"><b>${escapeHtml(th.subject||'Wiadomość od nauczyciela')}</b><small>${new Date(th.created_at).toLocaleString('pl-PL')}</small></div><div class="student-thread-arrow">›</div></button>`).join('');
+  } catch(error) {
+    console.error('load student messages:',error);
+    box.innerHTML='<div class="student-empty">Nie udało się pobrać wiadomości: '+escapeHtml(error.message)+'</div>';
+  }
+}
+async function openMartaThread(threadId){
+  activeStudentThreadId=threadId;
+  document.getElementById('studentNewMessageBox').style.display='none';
+  const subtitle=document.getElementById('studentMessagesSubtitle'); if(subtitle) subtitle.textContent='Rozmowa z nauczycielem';
+  const box=document.getElementById('studentMessagesList');
+  box.innerHTML='<div class="student-empty">Ładowanie rozmowy…</div>';
+  try {
+    const payload=await studentMessagesRequest('get_messages',{thread_id:threadId});
+    const messages=payload.messages||[];
+    box.innerHTML=`<button onclick="loadMartaMessages()" style="background:transparent;color:#d9a8d1;border:0;padding:7px 0 14px;cursor:pointer">‹ Wszystkie rozmowy</button>`+messages.map(m=>`<div class="student-chat-bubble ${m.sender_type==='teacher'?'teacher':'student'}"><b>${escapeHtml(m.sender_name||(m.sender_type==='teacher'?'Nauczyciel':STUDENT_NAME))}</b><div>${escapeHtml(m.body)}</div><small>${new Date(m.created_at).toLocaleString('pl-PL')}</small></div>`).join('')||'<div class="student-empty">Brak wiadomości w rozmowie.</div>';
+    document.getElementById('studentReplyBox').style.display='block';
+  } catch(error) {
+    console.error('open student thread:',error);
+    box.innerHTML='<div class="student-empty">Nie udało się pobrać rozmowy: '+escapeHtml(error.message)+'</div>';
+  }
+}
+async function sendStudentReply(){
+  const message=document.getElementById('studentReplyBody').value.trim();
+  if(!message||!activeStudentThreadId){alert('Wpisz wiadomość.');return;}
+  try {
+    await studentMessagesRequest('send_reply',{thread_id:activeStudentThreadId,message});
+    document.getElementById('studentReplyBody').value='';
+    await openMartaThread(activeStudentThreadId);
+  } catch(error) { console.error('send student reply:',error); alert('Nie udało się wysłać odpowiedzi: '+error.message); }
+}
+function showNewStudentMessage(){
+  activeStudentThreadId=null;
+  document.getElementById('studentReplyBox').style.display='none';
+  document.getElementById('studentNewMessageBox').style.display='block';
+  document.getElementById('studentMessagesSubtitle').textContent='Nowa wiadomość do nauczyciela';
+  document.getElementById('studentNewSubject').focus();
+}
+async function startStudentThread(){
+  const subject=document.getElementById('studentNewSubject').value.trim();
+  const message=document.getElementById('studentNewBody').value.trim();
+  if(!subject||!message){alert('Wpisz temat i treść wiadomości.');return;}
+  const button=document.getElementById('studentStartMessageButton');
+  button.disabled=true; button.textContent='Wysyłanie…';
+  try {
+    const payload=await studentMessagesRequest('start_thread',{subject,message});
+    document.getElementById('studentNewSubject').value='';
+    document.getElementById('studentNewBody').value='';
+    await openMartaThread(payload.thread_id);
+  } catch(error) { console.error('start student thread:',error); alert('Nie udało się rozpocząć rozmowy: '+error.message); }
+  finally { button.disabled=false; button.textContent='Wyślij wiadomość　➤'; }
+}
+
+let calendarDate = new Date();
+let calendarEventsData = [];
+
+async function showCalendar(){
+  document.querySelector('.feed').style.display='none';
+  document.getElementById('gradesScreen').style.display='none';
+  document.getElementById('gradeDetailScreen').style.display='none';
+  document.getElementById('calendarScreen').style.display='block';
+  document.querySelector('.bottom').style.display='none';
+  await loadCalendar();
+}
+
+function changeCalendarMonth(delta){
+  calendarDate.setMonth(calendarDate.getMonth() + delta);
+  renderCalendar();
+}
+
+async function loadCalendar(){
+  const calendarContent = document.getElementById("calendarEvents");
+  if(calendarContent){
+    calendarContent.innerHTML = '<div class="calendar-empty">Ładowanie terminarza...</div>';
+  }
+
+  const { data, error } = await supabaseClient
+    .from("calendar_events")
+    .select("id, event_date, event_type, subject, description")
+    .eq("class_name", STUDENT_CLASS)
+    .order("event_date", { ascending: true });
+
+  if(error){
+    console.error("Błąd pobierania terminarza:", error);
+    calendarEventsData = [];
+  } else {
+    calendarEventsData = data || [];
+  }
+
+  renderCalendar();
+}
+
+function renderCalendar(){
+  const title = document.getElementById("calendarMonthTitle");
+  const grid = document.getElementById("calendarGrid");
+  const eventsBox = document.getElementById("calendarEvents");
+  if(!title || !grid || !eventsBox) return;
+
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  const monthNames = [
+    "Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec",
+    "Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"
+  ];
+
+  title.textContent = `${monthNames[month]} ${year}`;
+
+  const dayNames = ["Pn","Wt","Śr","Cz","Pt","Sb","Nd"];
+  grid.innerHTML = dayNames.map(d =>
+    `<div class="calendar-day-name">${d}</div>`
+  ).join("");
+
+  const firstDay = new Date(year, month, 1);
+  let startDay = firstDay.getDay();
+  startDay = startDay === 0 ? 6 : startDay - 1;
+
+  for(let i = 0; i < startDay; i++){
+    grid.innerHTML += `<div class="calendar-day empty"></div>`;
+  }
+
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const eventDates = new Set(calendarEventsData.map(e => e.event_date));
+
+  const today = new Date();
+  const todayKey =
+    `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+
+  for(let day = 1; day <= daysInMonth; day++){
+    const key =
+      `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
+
+    const classes = [
+      "calendar-day",
+      eventDates.has(key) ? "has-event" : "",
+      key === todayKey ? "today" : ""
+    ].filter(Boolean).join(" ");
+
+    grid.innerHTML +=
+      `<div class="${classes}" onclick="showCalendarDay('${key}')">${day}</div>`;
+  }
+
+  const monthPrefix = `${year}-${String(month+1).padStart(2,"0")}-`;
+  const monthEvents = calendarEventsData.filter(e =>
+    e.event_date && e.event_date.startsWith(monthPrefix)
+  );
+
+  if(monthEvents.length === 0){
+    eventsBox.innerHTML =
+      `<div class="calendar-empty">Brak wydarzeń w tym miesiącu.</div>`;
+    return;
+  }
+
+  eventsBox.innerHTML = monthEvents.map(event => `
+    <div class="calendar-event" id="event-${event.id}">
+      <div class="calendar-event-date">${formatCalendarDate(event.event_date)}</div>
+      <div class="calendar-event-type">${escapeHtml(event.event_type || "Wydarzenie")}</div>
+      <div class="calendar-event-subject">${escapeHtml(event.subject || "Matematyka")}</div>
+      ${event.description ? `<div class="calendar-event-description">${escapeHtml(event.description)}</div>` : ""}
+    </div>
+  `).join("");
+}
+
+function showCalendarDay(dateKey){
+  const target = calendarEventsData.find(e => e.event_date === dateKey);
+  if(target){
+    const el = document.getElementById(`event-${target.id}`);
+    if(el) el.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+}
+
+function formatCalendarDate(dateString){
+  const parts = dateString.split("-");
+  if(parts.length !== 3) return dateString;
+
+  const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+
+  return d.toLocaleDateString("pl-PL", {
+    weekday:"long",
+    day:"numeric",
+    month:"long",
+    year:"numeric"
+  });
+}
+
+
+</script>
+<script>
+console.log("Supabase biblioteka:", window.supabase);
+console.log("Supabase klient:", supabaseClient);
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  loadStudentSubjectAverages();
+  loadStudentGrades();
+});
+</script>
+
+
+<div id="messagesScreen" class="student-screen" style="display:none;">
+  <div class="student-header"><div class="back-button" onclick="backMessages()">‹</div><div class="student-title">Wiadomości</div></div>
+  <div class="messages-student-wrap">
+    <div class="student-msg-intro"><b>✉ Twoje wiadomości</b><span style="font-size:13px;opacity:.9">Tutaj znajdziesz rozmowy z nauczycielem. Możesz odpowiadać i rozpoczynać nowe rozmowy.</span></div>
+    <div class="messages-subtitle" id="studentMessagesSubtitle">Skrzynka odbiorcza</div>
+    <div style="margin-bottom:14px"><button onclick="showNewStudentMessage()" style="background:#a92e91;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer">＋ Nowa wiadomość</button></div>
+    <div id="studentNewMessageBox" class="student-new-message" style="display:none">
+      <label for="studentNewSubject" style="display:block;font-weight:700">Temat wiadomości</label>
+      <input id="studentNewSubject" maxlength="120" placeholder="Wpisz temat">
+      <label for="studentNewBody" style="display:block;font-weight:700">Treść wiadomości</label>
+      <textarea id="studentNewBody" rows="4" maxlength="3000" placeholder="Napisz do nauczyciela"></textarea>
+      <button id="studentStartMessageButton" onclick="startStudentThread()">Wyślij wiadomość　➤</button>
+      <button onclick="document.getElementById('studentNewMessageBox').style.display='none';document.getElementById('studentMessagesSubtitle').textContent='Skrzynka odbiorcza'" style="margin-left:8px;background:#343744">Anuluj</button>
+    </div>
+    <div id="studentMessagesList">Ładowanie wiadomości…</div>
+    <div id="studentReplyBox" class="student-reply-card" style="display:none">
+      <label for="studentReplyBody" style="display:block;font-weight:700;margin-bottom:9px">Twoja odpowiedź</label>
+      <textarea id="studentReplyBody" rows="3" placeholder="Napisz wiadomość do nauczyciela" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px"></textarea>
+      <button onclick="sendStudentReply()" style="margin-top:10px">Wyślij odpowiedź　➤</button>
+    </div>
+  </div>
+</div>
+
+<!-- EKRAN TERMINARZA -->
+<div id="calendarScreen" class="student-screen" style="display:none;">
+  <div class="student-header">
+    <div class="back-button" onclick="backHome()">‹</div>
+    <div class="student-title">Terminarz</div>
+  </div>
+
+  <div class="calendar-month">
+    <button class="calendar-month-btn" onclick="changeCalendarMonth(-1)">‹</button>
+    <div id="calendarMonthTitle">Ładowanie...</div>
+    <button class="calendar-month-btn" onclick="changeCalendarMonth(1)">›</button>
+  </div>
+
+  <div id="calendarGrid" class="calendar-grid"></div>
+  <div id="calendarEvents" class="calendar-events"></div>
+</div>
+
+
+<script>
+// ZACHOWANIE UCZNIA – dane pobierane przez osobną, ograniczoną funkcję Edge.
+let cachedStudentBehavior = {};
+let behaviorStudentSemester = '1';
+let currentBehaviorEntries = [];
+let currentBehaviorPayload = null;
+async function fetchStudentBehavior(forceRefresh=false){
+  const key=String(behaviorStudentSemester);
+  if(!forceRefresh && cachedStudentBehavior[key]) return cachedStudentBehavior[key];
+  const response=await fetch('https://qtrwwlvtfcdsywrnxxaz.supabase.co/functions/v1/librus-student-behavior',{
+    method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},
+    body:JSON.stringify({token:STUDENT_ACCESS_TOKEN,semester:Number(behaviorStudentSemester)})
+  });
+  const payload=await response.json().catch(()=>({}));
+  if(!response.ok) throw new Error(payload.error||'Nie udało się pobrać zachowania.');
+  cachedStudentBehavior[key]=payload;
+  return payload;
+}
+function behaviorGradeLabel(g){return ({ng:'Naganne',ndp:'Nieodpowiednie',popr:'Poprawne',db:'Dobre',bdb:'Bardzo dobre',wz:'Wzorowe'})[g]||g||'—';}
+function setBehaviorSemester(value){
+  behaviorStudentSemester=String(value);
+  document.getElementById('behaviorPeriod1').classList.toggle('active',behaviorStudentSemester==='1');
+  document.getElementById('behaviorPeriod2').classList.toggle('active',behaviorStudentSemester==='2');
+  loadStudentBehavior(true);
+}
+async function loadStudentBehavior(forceRefresh=false){
+  const list=document.getElementById('behaviorStudentList'),finalBox=document.getElementById('behaviorStudentFinal');
+  document.getElementById('behaviorStudentTitle').textContent='Zachowanie - Okres '+behaviorStudentSemester;
+  list.innerHTML='<div class="behavior-student-empty">Ładowanie punktów zachowania...</div>';
+  finalBox.style.display='none';
+  try{
+    const data=await fetchStudentBehavior(forceRefresh),entries=Array.isArray(data.entries)?data.entries:[];
+    currentBehaviorPayload=data; currentBehaviorEntries=entries;
+    if(!entries.length){list.innerHTML='<div class="behavior-student-empty">Brak wpisów z zachowania w tym okresie.</div>';}
+    else{
+      list.innerHTML=entries.map(e=>{
+        const d=e.entry_date?new Date(e.entry_date+'T12:00:00').toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit'}):'';
+        const category=escapeHtml(e.category||'Wpis z zachowania');
+        const comment=String(e.comment||'').trim();
+        const description=comment?category+' · '+escapeHtml(comment):category;
+        return `<div class="behavior-student-card" role="button" tabindex="0" onclick="showBehaviorEntryDetail(${entries.indexOf(e)})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showBehaviorEntryDetail(${entries.indexOf(e)})}"><div class="behavior-student-points">${Number(e.points)}</div><div class="behavior-student-main"><div class="behavior-student-meta">${d}　${escapeHtml(e.teacher||'Nauczyciel')}</div><div class="behavior-student-description" title="${description}">${description}</div></div></div>`;
+      }).join('');
+    }
+    const grade=data.final_grade||data.proposed_grade||'—';
+    finalBox.innerHTML=`<div class="behavior-student-final-grade">${escapeHtml(String(grade).toLowerCase())}</div><div class="behavior-student-final-main"><div class="behavior-student-final-title">${data.final_grade?'Ocena końcowa':'Proponowana przez system'}</div><div class="behavior-student-final-name">${escapeHtml(behaviorGradeLabel(grade))}${data.final_grade?'':' (śródroczna)'}</div></div>`;
+    finalBox.onclick=showBehaviorFinalDetail; finalBox.setAttribute('role','button'); finalBox.setAttribute('tabindex','0'); finalBox.onkeydown=(event)=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();showBehaviorFinalDetail();}};
+    finalBox.style.display='flex';
+  }catch(error){
+    console.error('Zachowanie ucznia:',error);
+    list.innerHTML='<div class="behavior-student-empty">Nie udało się pobrać danych: '+escapeHtml(error.message)+'</div>';
+  }
+}
+
+function showBehaviorEntryDetail(index){
+  const e=currentBehaviorEntries[index]; if(!e) return;
+  const points=Number(e.points);
+  const date=e.entry_date?new Date(e.entry_date+'T12:00:00').toLocaleDateString('pl-PL'):'—';
+  const category=e.category||'Wpis z zachowania';
+  const comment=String(e.comment||'').trim()||'Brak dodatkowego opisu';
+  document.getElementById('behaviorDetailCard').innerHTML=`<div class="behavior-detail-value">${points>0?'+':''}${points}</div><div><div class="behavior-detail-heading">Wpis z zachowania</div><div class="behavior-detail-sub">${escapeHtml(date)} · Okres ${behaviorStudentSemester}</div></div>`;
+  const rows=[['Punkty',(points>0?'+':'')+points],['Data',date],['Nauczyciel',e.teacher||'Nauczyciel'],['Kategoria',category],['Opis',comment],['Okres','Okres '+behaviorStudentSemester]];
+  document.getElementById('behaviorDetailRows').innerHTML=rows.map(([k,v])=>`<div class="behavior-detail-row"><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></div>`).join('');
+  document.getElementById('behaviorStudentScreen').style.display='none';
+  document.getElementById('behaviorDetailScreen').style.display='block';
+  window.scrollTo(0,0);
+}
+function showBehaviorFinalDetail(){
+  const data=currentBehaviorPayload||{}; const grade=data.final_grade||data.proposed_grade||'—';
+  const isFinal=!!data.final_grade; const total=data.total_points;
+  document.getElementById('behaviorDetailCard').innerHTML=`<div class="behavior-detail-value">${escapeHtml(String(grade).toLowerCase())}</div><div><div class="behavior-detail-heading">${isFinal?'Ocena końcowa':'Proponowana przez system'}</div><div class="behavior-detail-sub">${escapeHtml(behaviorGradeLabel(grade))}</div></div>`;
+  const rows=[['Ocena',behaviorGradeLabel(grade)],['Rodzaj',isFinal?'Ocena końcowa':'Propozycja systemu'],['Okres','Okres '+behaviorStudentSemester],['Suma punktów',total===undefined?'—':String(total)]];
+  document.getElementById('behaviorDetailRows').innerHTML=rows.map(([k,v])=>`<div class="behavior-detail-row"><span>${escapeHtml(k)}</span><b>${escapeHtml(v)}</b></div>`).join('');
+  document.getElementById('behaviorStudentScreen').style.display='none';
+  document.getElementById('behaviorDetailScreen').style.display='block';
+  window.scrollTo(0,0);
+}
+function backBehaviorDetail(){
+  document.getElementById('behaviorDetailScreen').style.display='none';
+  document.getElementById('behaviorStudentScreen').style.display='block';
+  window.scrollTo(0,0);
+}
+
+function showBehaviorStudent(){
+  document.querySelector('.feed').style.display='none';
+  ['gradesScreen','gradeDetailScreen','calendarScreen','messagesScreen','behaviorDetailScreen'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+  document.getElementById('behaviorStudentScreen').style.display='block';
+  document.querySelector('.bottom').style.display='none';
+  document.getElementById('behaviorPeriod1').classList.toggle('active',behaviorStudentSemester==='1');
+  document.getElementById('behaviorPeriod2').classList.toggle('active',behaviorStudentSemester==='2');
+  window.scrollTo(0,0);loadStudentBehavior();
+}
+function backBehaviorStudent(){document.getElementById('behaviorStudentScreen').style.display='none';backHome();}
+
+const ATTENDANCE_FUNCTION_URL='https://qtrwwlvtfcdsywrnxxaz.supabase.co/functions/v1/librus-student-attendance';
+let cachedStudentAttendance=null;
+let currentAttendanceSubject='Matematyka';
+function setAttendanceSubject(subject){
+ currentAttendanceSubject=subject;
+ document.getElementById('attendanceMathButton').classList.toggle('active',subject==='Matematyka');
+ document.getElementById('attendancePhysicsButton').classList.toggle('active',subject==='Fizyka');
+ loadStudentAttendance(false);
+}
+function attendanceStatusInfo(status){
+ const map={present:['OB','Obecny','#27a9e0'],absent:['NB','Nieobecny','#e45b68'],late:['SP','Spóźnienie','#e4b84b'],excused:['ZW','Zwolnienie','#18a8df'],excused_absence:['NU','Nieobecność usprawiedliwiona','#9b83d5']};
+ return map[status]||['?','Nieznany status','#999'];
+}
+async function fetchStudentAttendance(force=false){
+ if(cachedStudentAttendance&&!force)return cachedStudentAttendance;
+ const response=await fetch(ATTENDANCE_FUNCTION_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY},body:JSON.stringify({token:STUDENT_ACCESS_TOKEN})});
+ const payload=await response.json().catch(()=>({}));if(!response.ok)throw new Error(payload.error||'Nie udało się pobrać frekwencji.');
+ cachedStudentAttendance=Array.isArray(payload.entries)?payload.entries:[];return cachedStudentAttendance;
+}
+async function showAttendanceStudent(){
+ document.querySelector('.feed').style.display='none';
+ ['gradesScreen','gradeDetailScreen','calendarScreen','messagesScreen','behaviorStudentScreen','behaviorDetailScreen','attendanceDetailScreen'].forEach(id=>{const el=document.getElementById(id);if(el)el.style.display='none';});
+ document.getElementById('attendanceStudentScreen').style.display='block';document.querySelector('.bottom').style.display='none';window.scrollTo(0,0);await loadStudentAttendance(true);
+}
+function backAttendanceStudent(){document.getElementById('attendanceStudentScreen').style.display='none';backHome();}
+function backAttendanceDetail(){document.getElementById('attendanceDetailScreen').style.display='none';document.getElementById('attendanceStudentScreen').style.display='block';window.scrollTo(0,0);}
+function attendanceDateLabel(v){if(!v)return '—';const d=new Date(v+'T12:00:00');return isNaN(d)?v:d.toLocaleDateString('pl-PL',{day:'2-digit',month:'2-digit',year:'numeric',weekday:'long'});}
+async function loadStudentAttendance(force=false){
+ const box=document.getElementById('attendanceStudentList');box.innerHTML='<div class="behavior-student-empty">Ładowanie frekwencji...</div>';
+ try{
+  const allEntries=await fetchStudentAttendance(force);
+  const norm=v=>String(v||'').trim().toLocaleLowerCase('pl-PL');
+  const entries=allEntries.filter(e=>norm(e.subject)===norm(currentAttendanceSubject));
+  let present=0,absent=0,late=0,denom=0;
+  entries.forEach(e=>{if(e.status==='present'){present++;denom++;}else if(e.status==='late'){late++;denom++;}else if(e.status==='absent'){absent++;denom++;}});
+  const pct=denom?Math.round((present+late)/denom*100):0;
+  document.getElementById('attendancePercent').textContent=denom?pct+'%':'—%';document.getElementById('attendancePresent').textContent=present;document.getElementById('attendanceAbsent').textContent=absent;document.getElementById('attendanceLate').textContent=late;
+  if(!entries.length){box.innerHTML='<div class="behavior-student-empty">Brak wpisów frekwencji z przedmiotu '+currentAttendanceSubject+'.</div>';window.currentStudentAttendanceEntries=[];return;}
+  box.innerHTML=entries.map((e,i)=>{const [code,label,color]=attendanceStatusInfo(e.status);return `<div onclick="openAttendanceDetail(${i})" style="margin:14px auto;background:#3a3a3a;border-radius:13px;overflow:hidden;max-width:600px;cursor:pointer;box-shadow:0 2px 8px #111;"><div style="display:flex;align-items:center;gap:18px;padding:18px 20px;min-height:96px;"><div style="font-size:38px;min-width:82px;color:${color};font-weight:500;">${code}</div><div style="font-size:17px;line-height:1.55;"><b>${e.subject||'Przedmiot'}</b><br>lekcja ${e.lesson_number||'—'}<br>${attendanceDateLabel(e.attendance_date)}</div><div style="margin-left:auto;color:#bbb;font-size:22px;">›</div></div><div style="background:#20459d;padding:7px 16px;font-size:16px;">${e.topic||label}</div></div>`;}).join('');
+  window.currentStudentAttendanceEntries=entries;
+ }catch(error){box.innerHTML=`<div class="behavior-student-empty">${String(error.message||error)}</div>`;}
+}
+function openAttendanceDetail(index){
+ const e=(window.currentStudentAttendanceEntries||[])[index];if(!e)return;const [code,label,color]=attendanceStatusInfo(e.status);
+ document.getElementById('attendanceStudentScreen').style.display='none';document.getElementById('attendanceDetailScreen').style.display='block';
+ document.getElementById('attendanceDetailCard').innerHTML=`<div style="display:flex;align-items:center;gap:18px;padding:18px 20px;min-height:110px;"><div style="font-size:40px;color:${color};">${code}</div><div style="font-size:18px;line-height:1.5;"><b>Lekcja ${e.lesson_number||'—'}</b><br>${label}</div></div><div style="background:#20459d;padding:8px 18px;font-size:17px;">${e.subject||'Przedmiot'}</div>`;
+ const rows=[['Przedmiot',e.subject||'—'],['Numer lekcji',e.lesson_number||'—'],['Rodzaj',label],['Data frekwencji',attendanceDateLabel(e.attendance_date)],['Temat lekcji',e.topic||'—'],['Dodane przez',e.teacher_name||'Nauczyciel']];
+ document.getElementById('attendanceDetailRows').innerHTML=rows.map(([a,b])=>`<div style="display:flex;justify-content:space-between;gap:16px;padding:18px 16px;border-bottom:1px solid #555;font-size:16px;"><span>${a}</span><span style="text-align:right;">${b}</span></div>`).join('');window.scrollTo(0,0);
+}
+
+</script>
+
+</body>
+</html>
