@@ -956,7 +956,9 @@ async function loadStudentGrades(){
     currentStudentGrades = (data || []).filter(item => {
       const semester = item.semester == null ? '1' : String(item.semester);
       const subject = String(item.subject || 'Matematyka').trim();
-      return subject === currentStudentSubject && semester === studentSemester;
+      const subjectMatches = subject === currentStudentSubject ||
+        (currentStudentSubject === 'Biologia' && subject === 'Fizyka');
+      return subjectMatches && semester === studentSemester;
     });
 
     if(currentStudentGrades.length === 0){
@@ -1043,7 +1045,9 @@ async function loadStudentGrades(){
       const allGrades = (data || []).filter(item => {
         const semester = item.semester == null ? "1" : String(item.semester);
         const subject = String(item.subject || 'Matematyka').trim();
-        return subject === currentStudentSubject && (semester === "1" || semester === "2");
+        const subjectMatches = subject === currentStudentSubject ||
+          (currentStudentSubject === 'Biologia' && subject === 'Fizyka');
+        return subjectMatches && (semester === "1" || semester === "2");
       });
 
       const yearlyAverage = calculateAverage(allGrades);
@@ -1131,7 +1135,9 @@ function showGradeDetail(index){
     if(currentSelectedGrade.retake_of && currentSelectedGrade.original_grade!==undefined){previousValue.textContent=currentSelectedGrade.original_grade;previousRow.style.display='';}
     else{previousValue.textContent='-';previousRow.style.display='none';}
   }
-  document.getElementById("detailSubject").textContent = currentSelectedGrade.subject || "Matematyka";
+  document.getElementById("detailSubject").textContent =
+    currentStudentSubject === "Biologia" && currentSelectedGrade.subject === "Fizyka"
+      ? "Biologia" : (currentSelectedGrade.subject || "Matematyka");
 
   document.getElementById("detailCategory").textContent =
     currentSelectedGrade.category || "Brak kategorii";
