@@ -949,6 +949,15 @@ async function loadStudentGrades(){
   if(averageCard) averageCard.classList.toggle("biology-gold", biologyMode);
   const list = document.getElementById("gradeList");
   const averageNumbers = document.querySelectorAll("#gradesScreen .average-number");
+  if(biologyMode && averageCard){
+    averageCard.innerHTML = `
+      <div style="width:100%;display:flex;justify-content:center;align-items:center;text-align:center;">
+        <div>
+          <div style="font-size:16px;font-weight:600;color:#684400 !important;">Średnia ocen</div>
+          <div id="semesterAverage" style="display:block!important;visibility:visible!important;opacity:1!important;font-size:38px;font-weight:800;color:#4b3200!important;-webkit-text-fill-color:#4b3200!important;margin-top:5px;">-</div>
+        </div>
+      </div>`;
+  }
 
   list.innerHTML = `
     <div style="text-align:center;color:#aaa;padding:30px 10px;">
