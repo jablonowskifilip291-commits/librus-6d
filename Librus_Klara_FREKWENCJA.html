@@ -1006,7 +1006,10 @@ async function loadStudentGrades(){
       let totalWeight = 0;
 
       gradesList.forEach(item => {
-        if(item.counts_in_average !== true) return;
+        // Endpoint może zwrócić boolean albo tekst "true"/"false".
+        // Do średniej pomijamy wyłącznie jawnie wyłączone oceny.
+        if(item.counts_in_average === false ||
+           String(item.counts_in_average).toLowerCase() === "false") return;
 
         const gradeText = String(item.grade).trim();
         let value = null;
@@ -1021,9 +1024,10 @@ async function loadStudentGrades(){
           value = parseFloat(gradeText);
         }
 
-        const weight = Number(item.weight);
+        const parsedWeight = Number(item.weight);
+        const weight = Number.isFinite(parsedWeight) && parsedWeight > 0 ? parsedWeight : 1;
 
-        if(!Number.isFinite(value) || !Number.isFinite(weight) || weight <= 0) return;
+        if(!Number.isFinite(value)) return;
 
         weightedSum += value * weight;
         totalWeight += weight;
@@ -1034,10 +1038,15 @@ async function loadStudentGrades(){
     }
 
     const semesterAverage = calculateAverage(currentStudentGrades);
-
-    if(averageNumbers[0]){
-      averageNumbers[0].textContent =
+    const semesterAverageElement = document.getElementById("semesterAverage");
+    if(semesterAverageElement){
+      semesterAverageElement.textContent =
         semesterAverage === null ? "-" : semesterAverage.toFixed(2).replace(".", ",");
+      semesterAverageElement.style.setProperty("display", "block", "important");
+      semesterAverageElement.style.setProperty("visibility", "visible", "important");
+      semesterAverageElement.style.setProperty("opacity", "1", "important");
+      semesterAverageElement.style.setProperty("color", biologyMode ? "#4b3200" : "#ffffff", "important");
+      semesterAverageElement.style.setProperty("-webkit-text-fill-color", biologyMode ? "#4b3200" : "#ffffff", "important");
     }
 
     const yearAverageBox = document.getElementById("yearAverageBox");
