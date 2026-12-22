@@ -1317,7 +1317,8 @@ async function loadCalendar(){
     console.error("Błąd pobierania terminarza:", error);
     calendarEventsData = [];
   } else {
-    calendarEventsData = data || [];
+    // Klara ma Biologię zamiast Fizyki — ukryj wydarzenia z Fizyki w jej terminarzu.
+    calendarEventsData = (data || []).filter(event => String(event.subject || '').trim().toLocaleLowerCase('pl-PL') !== 'fizyka');
   }
 
   renderCalendar();
