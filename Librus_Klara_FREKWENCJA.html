@@ -588,6 +588,7 @@ body{
   <div style="padding:14px 16px 2px;display:flex;gap:8px;align-items:center;">
     <button type="button" class="subject-switch active" id="attendanceMathButton" onclick="setAttendanceSubject('Matematyka')">Matematyka</button>
     <button type="button" class="subject-switch" id="attendanceBiologyButton" onclick="setAttendanceSubject('Biologia')">Biologia</button>
+    <button type="button" class="subject-switch" id="attendanceChemistryButton" onclick="setAttendanceSubject('Chemia')">Chemia</button>
   </div>
   <div id="attendanceSummary" style="margin:14px 16px;padding:16px;border-radius:12px;background:#292929;display:flex;justify-content:space-around;gap:8px;text-align:center;flex-wrap:wrap;">
     <div><div id="attendancePercent" style="font-size:30px;color:#27a9e0;font-weight:600;">—%</div><small>Frekwencja</small></div>
@@ -1579,6 +1580,7 @@ function setAttendanceSubject(subject){
  currentAttendanceSubject=subject;
  document.getElementById('attendanceMathButton').classList.toggle('active',subject==='Matematyka');
  document.getElementById('attendanceBiologyButton').classList.toggle('active',subject==='Biologia');
+ document.getElementById('attendanceChemistryButton').classList.toggle('active',subject==='Chemia');
  loadStudentAttendance(false);
 }
 function attendanceStatusInfo(status){
