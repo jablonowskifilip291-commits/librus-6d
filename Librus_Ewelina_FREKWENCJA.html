@@ -403,6 +403,7 @@ body{
 #messagesScreen .student-new-message{background:#1b1d26;border:1px solid #454753;border-radius:16px;padding:14px;margin:0 0 16px}
 #messagesScreen .student-new-message input,#messagesScreen .student-new-message textarea{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px;border-radius:10px;background:#11131a;color:#fff;border:1px solid #3b3d49;font:inherit}
 #messagesScreen .student-new-message button{background:#a92e91;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-weight:700;cursor:pointer}
+.chemia-navy{background:#203b8f !important;color:#fff !important;}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -587,6 +588,7 @@ body{
   <div style="padding:14px 16px 2px;display:flex;gap:8px;align-items:center;">
     <button type="button" class="subject-switch active" id="attendanceMathButton" onclick="setAttendanceSubject('Matematyka')">Matematyka</button>
     <button type="button" class="subject-switch" id="attendancePhysicsButton" onclick="setAttendanceSubject('Fizyka')">Fizyka</button>
+    <button type="button" class="subject-switch" id="attendanceChemistryButton" onclick="setAttendanceSubject('Chemia')">Chemia</button>
   </div>
   <div id="attendanceSummary" style="margin:14px 16px;padding:16px;border-radius:12px;background:#292929;display:flex;justify-content:space-around;gap:8px;text-align:center;flex-wrap:wrap;">
     <div><div id="attendancePercent" style="font-size:30px;color:#27a9e0;font-weight:600;">—%</div><small>Frekwencja</small></div>
@@ -612,6 +614,7 @@ body{
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px;">
       <button type="button" class="subject-switch active" id="mathSubjectButton" onclick="openStudentSubject('Matematyka')">Matematyka</button>
       <button type="button" class="subject-switch" id="physicsSubjectButton" onclick="openStudentSubject('Fizyka')">Fizyka</button>
+      <button type="button" class="subject-switch" id="chemistrySubjectButton" onclick="openStudentSubject('Chemia')">Chemia</button>
       <span style="flex:1"></span>
       <button type="button" class="subject-switch active" id="semester1Button" onclick="setStudentSemester('1')">1. okres</button>
       <button type="button" class="subject-switch" id="semester2Button" onclick="setStudentSemester('2')">2. okres</button>
@@ -931,13 +934,16 @@ function openStudentSubject(subject){
   document.getElementById('studentPeriodTitle').textContent = subject + ' - Okres ' + studentSemester;
   document.getElementById('mathSubjectButton').classList.toggle('active', subject === 'Matematyka');
   document.getElementById('physicsSubjectButton').classList.toggle('active', subject === 'Fizyka');
+  document.getElementById('chemistrySubjectButton').classList.toggle('active', subject === 'Chemia');
   loadStudentGrades();
 }
 
 async function loadStudentGrades(){
   const physicsMode = currentStudentSubject === "Fizyka";
+  const chemistryMode = currentStudentSubject === "Chemia";
   const averageCard = document.querySelector("#gradesScreen .average-card");
   if(averageCard) averageCard.classList.toggle("physics-pink", physicsMode);
+  if(averageCard) averageCard.classList.toggle("chemia-navy", chemistryMode);
   const list = document.getElementById("gradeList");
   const averageNumbers = document.querySelectorAll("#gradesScreen .average-number");
 
@@ -977,7 +983,7 @@ async function loadStudentGrades(){
     visibleStudentGrades.forEach((item) => {
       const index=currentStudentGrades.indexOf(item);
       const card = document.createElement("div");
-      card.className = "student-grade" + (physicsMode ? " physics-pink" : "");
+      card.className = "student-grade" + (physicsMode ? " physics-pink" : "") + (chemistryMode ? " chemia-navy" : "");
       card.onclick = () => showGradeDetail(index);
 
       card.innerHTML = `
@@ -1119,6 +1125,7 @@ function showGradeDetail(index){
   if(!currentSelectedGrade) return;
 
   document.querySelector("#gradeDetailScreen .detail-grade-card")?.classList.toggle("physics-pink", String(currentSelectedGrade.subject || "").trim() === "Fizyka");
+  document.querySelector("#gradeDetailScreen .detail-grade-card")?.classList.toggle("chemia-navy", String(currentSelectedGrade.subject || "").trim() === "Chemia");
   document.getElementById("detailGradeNumber").textContent = currentSelectedGrade.grade + (currentSelectedGrade.retake_of ? "*" : "");
   document.getElementById("detailGradeValue").textContent = currentSelectedGrade.grade + (currentSelectedGrade.retake_of ? "*" : "");
   const previousRow=document.getElementById('detailPreviousGradeRow');
@@ -1544,6 +1551,7 @@ function setAttendanceSubject(subject){
  currentAttendanceSubject=subject;
  document.getElementById('attendanceMathButton').classList.toggle('active',subject==='Matematyka');
  document.getElementById('attendancePhysicsButton').classList.toggle('active',subject==='Fizyka');
+ document.getElementById('attendanceChemistryButton').classList.toggle('active',subject==='Chemia');
  loadStudentAttendance(false);
 }
 function attendanceStatusInfo(status){
